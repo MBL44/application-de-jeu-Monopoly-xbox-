@@ -6,5 +6,7 @@ dist/
 public/apps/
 public/index.html
 public/styles.css
+public/manifest.webmanifest
+public/assets/
 .env.local
 .env.*.local

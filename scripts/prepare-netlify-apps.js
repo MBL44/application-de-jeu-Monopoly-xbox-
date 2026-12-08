@@ -46,6 +46,14 @@ function main() {
     path.join(repositoryRoot, "index.html"),
     path.join(publicDirectory, "index.html"),
   );
+  fs.copyFileSync(
+    path.join(repositoryRoot, "manifest.webmanifest"),
+    path.join(publicDirectory, "manifest.webmanifest"),
+  );
+  copyDirectory(
+    path.join(repositoryRoot, "assets"),
+    path.join(publicDirectory, "assets"),
+  );
   fs.writeFileSync(
     path.join(appsDirectory, "shared", "config.js"),
     `window.CITADELLE_URLS = ${JSON.stringify({
