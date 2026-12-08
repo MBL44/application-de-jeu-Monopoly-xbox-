@@ -33,6 +33,10 @@ La synchronisation serverless utilise des requêtes HTTP de polling plutôt qu'u
 
 Le site Parties est un client statique qui relaie ses requêtes `/api/*` vers le backend Netlify indiqué par `NEXT_PUBLIC_PARTIES_API_URL`. Définissez cette variable avec l'URL HTTPS racine du site hébergeant les routes API avant son build. Ce proxy permet au navigateur d'appeler l'API sur la même origine que le client.
 
+## Préparation PWA (installation et Store)
+
+Le dépôt est prêt pour une installation en application : un manifeste `manifest.webmanifest` (icônes dans `assets/icons/`, raccourcis vers les cinq applications) est servi avec le Hub et chaque application autonome. Dans Edge ou Chrome, le Hub peut être installé comme application autonome, y compris dans le navigateur Edge d'une console Xbox. Ce manifeste sert aussi de base à un futur packaging Microsoft Store (PWA/Xbox) ; l'ajout d'une service worker de mode hors ligne reste à prévoir.
+
 ## Architecture multi-instances
 
 Chaque partie est identifiée par un `gameId` indépendant. Les salons, états du plateau, titres, enchères, chats et résultats sont stockés sous cet identifiant dans MongoDB; les requêtes de jeu utilisent toujours la même instance. Le navigateur conserve une adhésion distincte par partie, tandis que le patrimoine et les soldes restent propres à l'état de chaque partie.

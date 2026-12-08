@@ -1,0 +1,62 @@
+{
+  "name": "CITADELLE — Hub et applications",
+  "short_name": "CITADELLE",
+  "description": "Le Hub et les applications de votre partie de Citadelle : Banque, Voyages, Déclaration, Pay et Parties.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f4ee",
+  "theme_color": "#f5f4ee",
+  "categories": ["games"],
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Banque",
+      "url": "./apps/banque/index.html"
+    },
+    {
+      "name": "Voyages",
+      "url": "./apps/voyages/index.html"
+    },
+    {
+      "name": "Déclaration",
+      "url": "./apps/declaration/index.html"
+    },
+    {
+      "name": "Pay",
+      "url": "./apps/pay/index.html"
+    },
+    {
+      "name": "Parties",
+      "url": "./apps/parties/index.html"
+    }
+  ]
+}

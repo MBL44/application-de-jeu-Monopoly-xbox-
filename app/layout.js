@@ -1,6 +1,11 @@
 export const metadata = {
   title: "CITADELLE · Hub",
   description: "Applications de jeu CITADELLE.",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/assets/icons/icon.svg",
+    apple: "/assets/icons/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }) {
