@@ -113,6 +113,7 @@ test("updateGame accepte un état valide et incrémente la révision", () => {
     description: "Passage par la case Départ",
     changes: { [human.id]: 200 },
   });
+  state.players.find((player) => player.id === human.id).balance += 200;
   server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state }, "u1");
 
   const accepted = lastMessage(sent, "game:update:accepted");
@@ -153,6 +154,76 @@ test("updateGame rejette les positions hors plateau et les soldes négatifs", ()
   );
 
   assert.equal(room.revision, 2);
+});
+
+test("updateGame rejette un solde fabriqué sans transaction correspondante", () => {
+  const room = [...server.rooms.values()].at(-1);
+  const human = room.state.players.find((player) => !player.isBot);
+  const sent = [];
+  const socket = fakeSocket(sent);
+  server.clients.set(socket, { gameId: room.id, playerId: human.id, role: "player" });
+
+  const forged = structuredClone(room.state);
+  forged.players.find((player) => player.id === human.id).balance += 1000;
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: forged }),
+    /état de partie envoyé est invalide/
+  );
+
+  const untracked = structuredClone(room.state);
+  untracked.players.find((player) => player.id === human.id).balance += 200;
+  untracked.history.push({ from: "bank", to: human.id, amount: 200, description: "Triche" });
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: untracked }),
+    /état de partie envoyé est invalide/
+  );
+});
+
+test("updateGame rejette un historique malformé", () => {
+  const room = [...server.rooms.values()].at(-1);
+  const human = room.state.players.find((player) => !player.isBot);
+  const sent = [];
+  const socket = fakeSocket(sent);
+  server.clients.set(socket, { gameId: room.id, playerId: human.id, role: "player" });
+
+  const negativeAmount = structuredClone(room.state);
+  negativeAmount.history.push({ from: "p1", to: "bank", amount: -10, changes: { p1: -10 } });
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: negativeAmount }),
+    /état de partie envoyé est invalide/
+  );
+
+  const unknownPlayer = structuredClone(room.state);
+  unknownPlayer.history.push({ from: "bank", to: "ghost", amount: 100, changes: { ghost: 100 } });
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: unknownPlayer }),
+    /état de partie envoyé est invalide/
+  );
+
+  assert.equal(room.revision, 2);
+});
+
+test("updateGame accepte un joueur abandonné avec un solde remis à zéro", () => {
+  const room = [...server.rooms.values()].at(-1);
+  const human = room.state.players.find((player) => !player.isBot);
+  const sent = [];
+  const socket = fakeSocket(sent);
+  server.clients.set(socket, { gameId: room.id, playerId: human.id, role: "player" });
+
+  const bot = room.state.players.find((player) => player.isBot);
+  bot.isAbandoned = true;
+  bot.balance = 0;
+  const state = structuredClone(room.state);
+  state.history.push({
+    from: bot.id,
+    to: "bank",
+    amount: 0,
+    description: "Abandon",
+    changes: {},
+    metadata: { action: "player-abandoned", playerId: bot.id },
+  });
+  server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state }, "a1");
+  assert.ok(lastMessage(sent, "game:update:accepted"));
 });
 
 test("updateGame signale un conflit en cas de révision périmée", () => {
