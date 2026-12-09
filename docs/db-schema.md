@@ -43,22 +43,22 @@ erDiagram
 
 Un document par partie, `_id` servant de `gameId` dans toutes les API (`/api/rooms`, `/api/games/[gameId]`, `/api/admin/instances`, cron).
 
-| Champ | Contenu |
-| --- | --- |
-| `_id` | UUID de la partie (gameId) |
-| `code` | Code d'invitation à 6 caractères, unique |
-| `visibility` | `private` ou `public` (salon listé dans le lobby) |
-| `status` | `waiting` → `running` → `finished` |
-| `lifecycle` | `active`, `paused`, `closed`, `archived` (supervision admin) |
-| `hostPlayerId` | Identifiant du joueur hôte |
-| `settings` | `mode`, `maxPlayers`, `startingBalance`, `turnDurationSeconds`, `gameDurationMinutes`, `aiPlayers`, `visibility`, `allowSpectators`, `auctionsEnabled`, `freeParkingJackpot`, `loansAllowed` |
-| `players[]` | `{ id, name, role, tokenHash, connected, abandoned, joinedAt, disconnectedAt, graceDeadlineAt }` |
-| `state` | État du plateau : `players[]` (id, name, balance, savingsBalance, projectBalance, isBot, isAbandoned), `positions`, `owners`, `buildings`, `mortgages`, `installments`, `tradeOffers`, `history[]` (transactions), `boardLog[]`, `activePlayer`, `turnNumber`, `syncRevision` |
-| `revision` | Compteur incrémental, verrou optimiste des mises à jour |
-| `results` | Classement final `{ playerId, name, balance, netWorth, abandoned, isBot, ownedProperties, connected }` |
-| `events` | Journal serveur des actions (limité à 500) |
-| `chat` | Messages du salon (limité à 50) |
-| `turnDeadlineAt` / `gameEndsAt` | Échéances utilisées par le cron de maintenance |
+| Champ                           | Contenu                                                                                                                                                                                                                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_id`                           | UUID de la partie (gameId)                                                                                                                                                                                                                                                    |
+| `code`                          | Code d'invitation à 6 caractères, unique                                                                                                                                                                                                                                      |
+| `visibility`                    | `private` ou `public` (salon listé dans le lobby)                                                                                                                                                                                                                             |
+| `status`                        | `waiting` → `running` → `finished`                                                                                                                                                                                                                                            |
+| `lifecycle`                     | `active`, `paused`, `closed`, `archived` (supervision admin)                                                                                                                                                                                                                  |
+| `hostPlayerId`                  | Identifiant du joueur hôte                                                                                                                                                                                                                                                    |
+| `settings`                      | `mode`, `maxPlayers`, `startingBalance`, `turnDurationSeconds`, `gameDurationMinutes`, `aiPlayers`, `visibility`, `allowSpectators`, `auctionsEnabled`, `freeParkingJackpot`, `loansAllowed`                                                                                  |
+| `players[]`                     | `{ id, name, role, tokenHash, connected, abandoned, joinedAt, disconnectedAt, graceDeadlineAt }`                                                                                                                                                                              |
+| `state`                         | État du plateau : `players[]` (id, name, balance, savingsBalance, projectBalance, isBot, isAbandoned), `positions`, `owners`, `buildings`, `mortgages`, `installments`, `tradeOffers`, `history[]` (transactions), `boardLog[]`, `activePlayer`, `turnNumber`, `syncRevision` |
+| `revision`                      | Compteur incrémental, verrou optimiste des mises à jour                                                                                                                                                                                                                       |
+| `results`                       | Classement final `{ playerId, name, balance, netWorth, abandoned, isBot, ownedProperties, connected }`                                                                                                                                                                        |
+| `events`                        | Journal serveur des actions (limité à 500)                                                                                                                                                                                                                                    |
+| `chat`                          | Messages du salon (limité à 50)                                                                                                                                                                                                                                               |
+| `turnDeadlineAt` / `gameEndsAt` | Échéances utilisées par le cron de maintenance                                                                                                                                                                                                                                |
 
 Requêtes typiques : `findOne({ code })`, `findOne({ _id: gameId })`, `find({ status: "running", lifecycle: { $ne: "archived" } })`, mises à jour conditionnelles `updateOne({ _id, revision }, ...)`.
 
@@ -66,13 +66,13 @@ Requêtes typiques : `findOne({ code })`, `findOne({ _id: gameId })`, `find({ st
 
 Un document par navigateur (cookie `citadelle_session` signé HMAC-SHA256 ; `_id` = empreinte du jeton, jamais le jeton).
 
-| Champ | Contenu |
-| --- | --- |
-| `_id` | Empreinte SHA-256 de l'identifiant de session |
-| `memberships[]` | `{ gameId, playerId, tokenHash, joinedAt }` — plusieurs parties par navigateur |
-| `gameId` / `playerId` / `tokenHash` | Adhésion courante (reprise de partie) |
-| `activeGameId` | Dernière partie utilisée |
-| `lastUsedAt` / `expiresAt` / `createdAt` | Expiration à 30 jours |
+| Champ                                    | Contenu                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------ |
+| `_id`                                    | Empreinte SHA-256 de l'identifiant de session                                  |
+| `memberships[]`                          | `{ gameId, playerId, tokenHash, joinedAt }` — plusieurs parties par navigateur |
+| `gameId` / `playerId` / `tokenHash`      | Adhésion courante (reprise de partie)                                          |
+| `activeGameId`                           | Dernière partie utilisée                                                       |
+| `lastUsedAt` / `expiresAt` / `createdAt` | Expiration à 30 jours                                                          |
 
 ## Mise en ligne de la base (MongoDB Atlas)
 

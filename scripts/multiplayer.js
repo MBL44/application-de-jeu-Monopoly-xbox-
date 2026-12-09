@@ -10,6 +10,8 @@ const MAX_MESSAGE_LENGTH = 500;
 const MAX_STATE_BYTES = 256 * 1024;
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const GRACE_PERIOD_MS = 5 * 60 * 1000;
+const BANK_ID = "bank";
+const MAX_TRANSACTION_AMOUNT = 999999999;
 
 function boundedInteger(value, fallback, minimum, maximum) {
   const number = Number(value);
@@ -627,6 +629,7 @@ class MultiplayerServer {
       return false;
     try {
       return (
+        this.assetsAreValid(room, state) &&
         this.historyMatchesBalances(room, state) &&
         Buffer.byteLength(JSON.stringify(state)) <= MAX_STATE_BYTES
       );
@@ -638,22 +641,70 @@ class MultiplayerServer {
   historyMatchesBalances(room, state) {
     const startingBalance = room.settings?.startingBalance;
     if (!Number.isSafeInteger(startingBalance)) return false;
-    const deltas = new Map(state.players.map((player) => [player.id, 0]));
+    const balances = new Map(state.players.map((player) => [player.id, startingBalance]));
     for (const entry of state.history) {
-      if (!entry || typeof entry !== "object" || !Number.isSafeInteger(entry.amount) || entry.amount < 0) {
+      if (
+        !entry ||
+        typeof entry !== "object" ||
+        !Number.isSafeInteger(entry.amount) ||
+        entry.amount < 0 ||
+        entry.amount > MAX_TRANSACTION_AMOUNT
+      ) {
         return false;
+      }
+      if (entry.from !== undefined || entry.to !== undefined) {
+        if (typeof entry.from !== "string" || typeof entry.to !== "string") return false;
+        if (entry.from !== BANK_ID && !balances.has(entry.from)) return false;
+        if (entry.to !== BANK_ID && !balances.has(entry.to)) return false;
       }
       if (entry.changes === undefined || entry.changes === null) continue;
       if (typeof entry.changes !== "object" || Array.isArray(entry.changes)) return false;
       for (const [playerId, delta] of Object.entries(entry.changes)) {
-        if (!deltas.has(playerId) || !Number.isSafeInteger(delta)) return false;
-        deltas.set(playerId, deltas.get(playerId) + delta);
+        if (!balances.has(playerId) || !Number.isSafeInteger(delta)) return false;
+        if (delta < 0 && balances.get(playerId) + delta < 0) return false;
+        balances.set(playerId, balances.get(playerId) + delta);
       }
     }
     return state.players.every((player) => {
       if (player.isAbandoned) return player.balance === 0;
-      return player.balance === startingBalance + deltas.get(player.id);
+      return player.balance === balances.get(player.id);
     });
+  }
+
+  assetsAreValid(room, state) {
+    const playerIds = new Set(state.players.map((player) => player.id));
+    const owners = state.owners ?? {};
+    if (typeof owners !== "object" || Array.isArray(owners)) return false;
+    for (const [propertyId, ownerId] of Object.entries(owners)) {
+      if (typeof propertyId !== "string" || propertyId === "" || !playerIds.has(ownerId)) return false;
+    }
+    const buildings = state.buildings ?? {};
+    if (typeof buildings !== "object" || Array.isArray(buildings)) return false;
+    for (const [propertyId, building] of Object.entries(buildings)) {
+      if (!owners[propertyId]) return false;
+      if (!building || typeof building !== "object" || Array.isArray(building)) return false;
+      if (!Number.isSafeInteger(building.houses) || building.houses < 0 || building.houses > 4) return false;
+      if (typeof building.hotel !== "boolean") return false;
+      if (building.hotel && building.houses !== 0) return false;
+    }
+    const mortgages = state.mortgages ?? {};
+    if (typeof mortgages !== "object" || Array.isArray(mortgages)) return false;
+    for (const [propertyId, mortgaged] of Object.entries(mortgages)) {
+      if (!owners[propertyId] || mortgaged !== true) return false;
+    }
+    const installments = state.installments ?? {};
+    if (typeof installments !== "object" || Array.isArray(installments)) return false;
+    for (const [propertyId, plan] of Object.entries(installments)) {
+      if (!owners[propertyId]) return false;
+      if (!plan || typeof plan !== "object" || Array.isArray(plan)) return false;
+    }
+    const doubles = state.doubles ?? {};
+    if (typeof doubles !== "object" || Array.isArray(doubles)) return false;
+    for (const [playerId, count] of Object.entries(doubles)) {
+      if (!playerIds.has(playerId)) return false;
+      if (!Number.isSafeInteger(count) || count < 0 || count > 2) return false;
+    }
+    return true;
   }
 
   sendChat(socket, payload, requestId) {

@@ -292,3 +292,146 @@ test("runBotTurn lance deux dés valides, déplace le pion et paie le passage pa
 
   assert.notEqual(state.activePlayer, botIndex);
 });
+
+test("updateGame rejette un patrimoine incohérent", () => {
+  const room = [...server.rooms.values()].at(-1);
+  const human = room.state.players.find((player) => !player.isBot && !player.isAbandoned);
+  const sent = [];
+  const socket = fakeSocket(sent);
+  server.clients.set(socket, { gameId: room.id, playerId: human.id, role: "player" });
+
+  const ghostOwner = structuredClone(room.state);
+  ghostOwner.owners["rue-de-la-paix"] = "ghost";
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: ghostOwner }),
+    /état de partie envoyé est invalide/
+  );
+
+  const ownerlessBuilding = structuredClone(room.state);
+  ownerlessBuilding.buildings["rue-de-la-paix"] = { houses: 1, hotel: false };
+  assert.throws(
+    () =>
+      server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: ownerlessBuilding }),
+    /état de partie envoyé est invalide/
+  );
+
+  const tooManyHouses = structuredClone(room.state);
+  tooManyHouses.owners["rue-de-la-paix"] = human.id;
+  tooManyHouses.buildings["rue-de-la-paix"] = { houses: 5, hotel: false };
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: tooManyHouses }),
+    /état de partie envoyé est invalide/
+  );
+
+  const hotelWithHouses = structuredClone(room.state);
+  hotelWithHouses.owners["rue-de-la-paix"] = human.id;
+  hotelWithHouses.buildings["rue-de-la-paix"] = { houses: 2, hotel: true };
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: hotelWithHouses }),
+    /état de partie envoyé est invalide/
+  );
+
+  const unownedMortgage = structuredClone(room.state);
+  unownedMortgage.mortgages["rue-de-la-paix"] = true;
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: unownedMortgage }),
+    /état de partie envoyé est invalide/
+  );
+
+  const orphanInstallment = structuredClone(room.state);
+  orphanInstallment.owners["rue-de-la-paix"] = human.id;
+  orphanInstallment.installments["autre-rue"] = { remaining: 3 };
+  assert.throws(
+    () =>
+      server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: orphanInstallment }),
+    /état de partie envoyé est invalide/
+  );
+
+  const staleDoubles = structuredClone(room.state);
+  staleDoubles.doubles[human.id] = 3;
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: staleDoubles }),
+    /état de partie envoyé est invalide/
+  );
+
+  const ghostDoubles = structuredClone(room.state);
+  ghostDoubles.doubles["ghost"] = 1;
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: ghostDoubles }),
+    /état de partie envoyé est invalide/
+  );
+
+  assert.equal(room.revision, 3);
+});
+
+test("updateGame accepte un patrimoine et un historique solvables", () => {
+  const room = [...server.rooms.values()].at(-1);
+  const human = room.state.players.find((player) => !player.isBot && !player.isAbandoned);
+  const sent = [];
+  const socket = fakeSocket(sent);
+  server.clients.set(socket, { gameId: room.id, playerId: human.id, role: "player" });
+
+  const state = structuredClone(room.state);
+  const price = 600;
+  state.owners["rue-de-la-paix"] = human.id;
+  state.buildings["rue-de-la-paix"] = { houses: 1, hotel: false };
+  state.mortgages["rue-de-la-paix"] = true;
+  state.installments["rue-de-la-paix"] = { remaining: 3 };
+  state.doubles[human.id] = 1;
+  state.history.push({
+    from: human.id,
+    to: "bank",
+    amount: price,
+    description: "Achat",
+    changes: { [human.id]: -price },
+  });
+  state.players.find((player) => player.id === human.id).balance -= price;
+
+  server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state }, "p1");
+  assert.ok(lastMessage(sent, "game:update:accepted"));
+  assert.equal(room.revision, 4);
+});
+
+test("updateGame rejette un historique qui rend un joueur insolvable", () => {
+  const room = [...server.rooms.values()].at(-1);
+  const human = room.state.players.find((player) => !player.isBot && !player.isAbandoned);
+  const sent = [];
+  const socket = fakeSocket(sent);
+  server.clients.set(socket, { gameId: room.id, playerId: human.id, role: "player" });
+
+  const overspend = structuredClone(room.state);
+  overspend.history.push({
+    from: human.id,
+    to: "bank",
+    amount: 5000,
+    description: "Dépense impossible",
+    changes: { [human.id]: -5000 },
+  });
+  overspend.history.push({
+    from: "bank",
+    to: human.id,
+    amount: 5000,
+    description: "Remboursement",
+    changes: { [human.id]: 5000 },
+  });
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: overspend }),
+    /état de partie envoyé est invalide/
+  );
+
+  const ghostSender = structuredClone(room.state);
+  ghostSender.history.push({ from: "ghost", to: "bank", amount: 10, changes: {} });
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: ghostSender }),
+    /état de partie envoyé est invalide/
+  );
+
+  const hugeAmount = structuredClone(room.state);
+  hugeAmount.history.push({ from: "bank", to: human.id, amount: 1000000000, changes: {} });
+  assert.throws(
+    () => server.updateGame(socket, { gameId: room.id, baseRevision: room.revision, state: hugeAmount }),
+    /état de partie envoyé est invalide/
+  );
+
+  assert.equal(room.revision, 4);
+});
