@@ -7,6 +7,7 @@ public/apps/
 public/index.html
 public/styles.css
 public/manifest.webmanifest
+public/sw.js
 public/assets/
 .env.local
 .env.*.local

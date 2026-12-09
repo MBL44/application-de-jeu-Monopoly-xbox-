@@ -29,6 +29,7 @@ body {
 
 button, input, select { font: inherit; }
 button { cursor: pointer; }
+.gamepad-focus { outline: 3px solid var(--gold); outline-offset: 2px; }
 [hidden] { display: none !important; }
 
 .app-shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
