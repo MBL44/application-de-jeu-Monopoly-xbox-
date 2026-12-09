@@ -17,7 +17,10 @@ function boundedInteger(value, fallback, minimum, maximum) {
 }
 
 function cleanName(value) {
-  const name = String(value || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 24);
+  const name = String(value || "")
+    .replace(/[\u0000-\u001f\u007f]/g, "")
+    .trim()
+    .slice(0, 24);
   if (!name) throw new Error("Saisissez un pseudonyme.");
   return name;
 }
@@ -30,9 +33,8 @@ function cleanSettings(input = {}) {
     visibility: input.visibility === "public" ? "public" : "private",
     maxPlayers: boundedInteger(input.maxPlayers, 6, 2, MAX_PLAYERS),
     startingBalance: boundedInteger(input.startingBalance, 1500, 0, 999999999),
-    turnDurationSeconds: mode === "async"
-      ? 0
-      : boundedInteger(input.turnDurationSeconds, mode === "quick" ? 45 : 120, 30, 600),
+    turnDurationSeconds:
+      mode === "async" ? 0 : boundedInteger(input.turnDurationSeconds, mode === "quick" ? 45 : 120, 30, 600),
     gameDurationMinutes: boundedInteger(input.gameDurationMinutes, 0, 0, 10080),
     aiPlayers: boundedInteger(input.aiPlayers, 0, 0, MAX_PLAYERS - 1),
     allowSpectators: input.allowSpectators !== false,
@@ -111,7 +113,9 @@ function makeGameState(room) {
 
 class MultiplayerServer {
   constructor(server, options = {}) {
-    this.storagePath = options.storagePath || process.env.CITADELLE_DATA_FILE ||
+    this.storagePath =
+      options.storagePath ||
+      process.env.CITADELLE_DATA_FILE ||
       path.join(__dirname, "..", ".runtime", "multiplayer-state.json");
     this.rooms = new Map();
     this.clients = new Map();
@@ -177,10 +181,14 @@ class MultiplayerServer {
   persist() {
     fs.mkdirSync(path.dirname(this.storagePath), { recursive: true });
     const temporaryPath = `${this.storagePath}.${process.pid}.tmp`;
-    fs.writeFileSync(temporaryPath, JSON.stringify({
-      version: 1,
-      rooms: [...this.rooms.values()].map((room) => ({ ...room, spectators: undefined })),
-    }), { mode: 0o600 });
+    fs.writeFileSync(
+      temporaryPath,
+      JSON.stringify({
+        version: 1,
+        rooms: [...this.rooms.values()].map((room) => ({ ...room, spectators: undefined })),
+      }),
+      { mode: 0o600 }
+    );
     fs.renameSync(temporaryPath, this.storagePath);
   }
 
@@ -199,7 +207,12 @@ class MultiplayerServer {
     let message;
     try {
       message = JSON.parse(data.toString());
-      if (!message || typeof message.type !== "string" || !message.payload || typeof message.payload !== "object") {
+      if (
+        !message ||
+        typeof message.type !== "string" ||
+        !message.payload ||
+        typeof message.payload !== "object"
+      ) {
         throw new Error("Le message reçu est invalide.");
       }
       this.route(socket, message);
@@ -296,7 +309,8 @@ class MultiplayerServer {
   createRoom(socket, payload, requestId) {
     const name = cleanName(payload.name);
     const settings = cleanSettings(payload.settings);
-    if (settings.aiPlayers + 1 > settings.maxPlayers) throw new Error("Les places sont limitées à six joueurs.");
+    if (settings.aiPlayers + 1 > settings.maxPlayers)
+      throw new Error("Les places sont limitées à six joueurs.");
     const token = createToken();
     const member = {
       id: crypto.randomUUID(),
@@ -333,17 +347,24 @@ class MultiplayerServer {
     this.rooms.set(room.id, room);
     this.attach(socket, room, member, "player");
     this.persist();
-    this.send(socket, "room:joined", {
-      room: this.roomView(room),
-      playerId: member.id,
-      token,
-      role: "player",
-    }, requestId);
+    this.send(
+      socket,
+      "room:joined",
+      {
+        room: this.roomView(room),
+        playerId: member.id,
+        token,
+        role: "player",
+      },
+      requestId
+    );
     this.publicRoomUpdate();
   }
 
   joinRoom(socket, payload, requestId) {
-    const code = String(payload.code || "").trim().toUpperCase();
+    const code = String(payload.code || "")
+      .trim()
+      .toUpperCase();
     const roomId = String(payload.gameId || "");
     const room = this.rooms.get(roomId) || [...this.rooms.values()].find((item) => item.code === code);
     if (!room) throw new Error("Cette partie est introuvable.");
@@ -353,7 +374,11 @@ class MultiplayerServer {
     if (playerCount + room.settings.aiPlayers >= room.settings.maxPlayers) {
       throw new Error("Cette partie n'a plus de place disponible.");
     }
-    if (room.players.some((player) => player.name.toLocaleLowerCase("fr-FR") === name.toLocaleLowerCase("fr-FR"))) {
+    if (
+      room.players.some(
+        (player) => player.name.toLocaleLowerCase("fr-FR") === name.toLocaleLowerCase("fr-FR")
+      )
+    ) {
       throw new Error("Ce pseudonyme est déjà utilisé dans cette partie.");
     }
 
@@ -373,12 +398,17 @@ class MultiplayerServer {
     room.updatedAt = Date.now();
     this.attach(socket, room, member, "player");
     this.persist();
-    this.send(socket, "room:joined", {
-      room: this.roomView(room),
-      playerId: member.id,
-      token,
-      role: "player",
-    }, requestId);
+    this.send(
+      socket,
+      "room:joined",
+      {
+        room: this.roomView(room),
+        playerId: member.id,
+        token,
+        role: "player",
+      },
+      requestId
+    );
     this.broadcastRoom(room);
     this.publicRoomUpdate();
   }
@@ -387,7 +417,9 @@ class MultiplayerServer {
     const { room, member } = this.requireHost(socket, payload.gameId);
     if (room.status !== "waiting") throw new Error("Les réglages sont verrouillés après le lancement.");
     const settings = cleanSettings(payload.settings);
-    const humanPlayers = room.players.filter((player) => player.role === "player" && !player.abandoned).length;
+    const humanPlayers = room.players.filter(
+      (player) => player.role === "player" && !player.abandoned
+    ).length;
     if (settings.aiPlayers + humanPlayers > settings.maxPlayers) {
       throw new Error("Le nombre de joueurs et de pions IA dépasse les places disponibles.");
     }
@@ -404,8 +436,10 @@ class MultiplayerServer {
     const { room, member } = this.requireHost(socket, payload.gameId);
     if (room.status !== "waiting") throw new Error("Cette partie est déjà lancée.");
     const humans = room.players.filter((player) => player.role === "player" && !player.abandoned).length;
-    if (humans + room.settings.aiPlayers < 2) throw new Error("Ajoutez au moins un autre joueur ou un pion IA.");
-    if (humans + room.settings.aiPlayers > room.settings.maxPlayers) throw new Error("La table dépasse six joueurs.");
+    if (humans + room.settings.aiPlayers < 2)
+      throw new Error("Ajoutez au moins un autre joueur ou un pion IA.");
+    if (humans + room.settings.aiPlayers > room.settings.maxPlayers)
+      throw new Error("La table dépasse six joueurs.");
 
     room.state = makeGameState(room);
     room.status = "running";
@@ -438,7 +472,8 @@ class MultiplayerServer {
     const room = this.rooms.get(String(payload.gameId || ""));
     if (!room) throw new Error("Cette partie n'est plus disponible.");
     const member = room.players.find((player) => matchesToken(payload.token, player.tokenHash));
-    if (!member || member.role !== "player" || member.abandoned) throw new Error("Le jeton de reprise est invalide.");
+    if (!member || member.role !== "player" || member.abandoned)
+      throw new Error("Le jeton de reprise est invalide.");
     const wasDisconnected = !member.connected;
     member.connected = true;
     member.disconnectedAt = null;
@@ -447,29 +482,42 @@ class MultiplayerServer {
     this.attach(socket, room, member, "player");
     if (wasDisconnected && room.status === "running") this.resumeTurnIfNeeded(room);
     this.persist();
-    this.send(socket, "game:joined", {
-      room: this.roomView(room),
-      state: room.state,
-      revision: room.revision,
-      playerId: member.id,
-      role: "player",
-    }, requestId);
+    this.send(
+      socket,
+      "game:joined",
+      {
+        room: this.roomView(room),
+        state: room.state,
+        revision: room.revision,
+        playerId: member.id,
+        role: "player",
+      },
+      requestId
+    );
     this.broadcastRoom(room, socket);
   }
 
   spectateGame(socket, payload, requestId) {
     const gameId = String(payload.gameId || "");
-    const code = String(payload.code || "").trim().toUpperCase();
+    const code = String(payload.code || "")
+      .trim()
+      .toUpperCase();
     const room = this.rooms.get(gameId) || [...this.rooms.values()].find((item) => item.code === code);
-    if (!room || !room.settings.allowSpectators) throw new Error("L'observation n'est pas disponible pour cette partie.");
+    if (!room || !room.settings.allowSpectators)
+      throw new Error("L'observation n'est pas disponible pour cette partie.");
     this.attach(socket, room, null, "spectator");
-    this.send(socket, "game:joined", {
-      room: this.roomView(room),
-      state: room.state,
-      revision: room.revision,
-      playerId: null,
-      role: "spectator",
-    }, requestId);
+    this.send(
+      socket,
+      "game:joined",
+      {
+        room: this.roomView(room),
+        state: room.state,
+        revision: room.revision,
+        playerId: null,
+        role: "spectator",
+      },
+      requestId
+    );
   }
 
   updateGame(socket, payload, requestId) {
@@ -478,11 +526,16 @@ class MultiplayerServer {
     if (!room || client.role !== "player") throw new Error("Seuls les joueurs de la partie peuvent jouer.");
     if (room.status !== "running" || !room.state) throw new Error("Cette partie n'est pas en cours.");
     if (payload.gameId !== room.id || payload.baseRevision !== room.revision) {
-      this.send(socket, "game:conflict", {
-        gameId: room.id,
-        revision: room.revision,
-        state: room.state,
-      }, requestId);
+      this.send(
+        socket,
+        "game:conflict",
+        {
+          gameId: room.id,
+          revision: room.revision,
+          state: room.state,
+        },
+        requestId
+      );
       return;
     }
     const state = payload.state;
@@ -509,12 +562,17 @@ class MultiplayerServer {
     this.scheduleTurn(room);
     this.persist();
     this.send(socket, "game:update:accepted", { gameId: room.id, revision: room.revision }, requestId);
-    this.broadcast(room, "game:state", {
-      gameId: room.id,
-      revision: room.revision,
-      state: room.state,
-      sourcePlayerId: client.playerId,
-    }, socket);
+    this.broadcast(
+      room,
+      "game:state",
+      {
+        gameId: room.id,
+        revision: room.revision,
+        state: room.state,
+        sourcePlayerId: client.playerId,
+      },
+      socket
+    );
     if (room.state.activePlayer !== previousActivePlayer && room.status === "running") {
       const active = room.state.players[room.state.activePlayer];
       this.broadcast(room, "game:notification", {
@@ -538,24 +596,35 @@ class MultiplayerServer {
 
   validGameState(room, state) {
     if (!state || typeof state !== "object" || state.gameId !== room.id) return false;
-    if (!Array.isArray(state.players) || state.players.length < 2 || state.players.length > MAX_PLAYERS) return false;
+    if (!Array.isArray(state.players) || state.players.length < 2 || state.players.length > MAX_PLAYERS)
+      return false;
     if (!Array.isArray(state.history) || !Array.isArray(state.boardLog)) return false;
-    if (!Number.isSafeInteger(state.activePlayer) || state.activePlayer < 0 || state.activePlayer >= state.players.length) return false;
+    if (
+      !Number.isSafeInteger(state.activePlayer) ||
+      state.activePlayer < 0 ||
+      state.activePlayer >= state.players.length
+    )
+      return false;
     if (state.players.length !== room.state?.players.length) return false;
     const knownPlayers = new Map(room.state.players.map((player) => [player.id, player]));
-    if (state.players.some((player, index) => {
-      const known = player && knownPlayers.get(player.id);
-      return !known ||
-        player.id !== room.state.players[index].id ||
-        player.name !== known.name ||
-        Boolean(player.isBot) !== Boolean(known.isBot) ||
-        Boolean(player.isAbandoned) !== Boolean(known.isAbandoned) ||
-        !Number.isSafeInteger(player.balance) ||
-        player.balance < 0 ||
-        !Number.isSafeInteger(state.positions?.[player.id]) ||
-        state.positions[player.id] < 0 ||
-        state.positions[player.id] >= 40;
-    })) return false;
+    if (
+      state.players.some((player, index) => {
+        const known = player && knownPlayers.get(player.id);
+        return (
+          !known ||
+          player.id !== room.state.players[index].id ||
+          player.name !== known.name ||
+          Boolean(player.isBot) !== Boolean(known.isBot) ||
+          Boolean(player.isAbandoned) !== Boolean(known.isAbandoned) ||
+          !Number.isSafeInteger(player.balance) ||
+          player.balance < 0 ||
+          !Number.isSafeInteger(state.positions?.[player.id]) ||
+          state.positions[player.id] < 0 ||
+          state.positions[player.id] >= 40
+        );
+      })
+    )
+      return false;
     try {
       return Buffer.byteLength(JSON.stringify(state)) <= MAX_STATE_BYTES;
     } catch {
@@ -569,7 +638,10 @@ class MultiplayerServer {
     if (!room || client.role !== "player" || room.status === "archived") {
       throw new Error("La messagerie est réservée aux joueurs de la partie.");
     }
-    const text = String(payload.text || "").replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, MAX_MESSAGE_LENGTH);
+    const text = String(payload.text || "")
+      .replace(/[\u0000-\u001f\u007f]/g, "")
+      .trim()
+      .slice(0, MAX_MESSAGE_LENGTH);
     if (!text) throw new Error("Le message est vide.");
     const member = room.players.find((player) => player.id === client.playerId);
     if (!member || member.abandoned) throw new Error("Ce joueur ne peut plus écrire dans la partie.");
@@ -669,7 +741,9 @@ class MultiplayerServer {
         ownedProperties: Object.values(room.state.owners).filter((ownerId) => ownerId === player.id).length,
         connected: Boolean(members.get(player.id)?.connected),
       }))
-      .sort((left, right) => Number(left.abandoned) - Number(right.abandoned) || right.balance - left.balance);
+      .sort(
+        (left, right) => Number(left.abandoned) - Number(right.abandoned) || right.balance - left.balance
+      );
     if (room.state) {
       room.state.status = "finished";
       room.state.finishedAt = room.finishedAt;
@@ -723,8 +797,9 @@ class MultiplayerServer {
     const room = this.rooms.get(client.gameId);
     const member = room?.players.find((player) => player.id === client.playerId);
     if (!room || !member) return;
-    const otherConnection = [...this.clients.values()].some((item) =>
-      item.gameId === room.id && item.playerId === member.id && item.role === "player");
+    const otherConnection = [...this.clients.values()].some(
+      (item) => item.gameId === room.id && item.playerId === member.id && item.role === "player"
+    );
     if (otherConnection) return;
     this.disconnectMember(room, member);
     this.broadcastRoom(room);

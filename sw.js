@@ -26,7 +26,7 @@ self.addEventListener("install", (event) => {
     caches
       .open(CACHE)
       .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting()),
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -35,7 +35,7 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim()),
+      .then(() => self.clients.claim())
   );
 });
 
@@ -48,10 +48,8 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).catch(() =>
-        caches
-          .match(request)
-          .then((cached) => cached || caches.match("/index.html")),
-      ),
+        caches.match(request).then((cached) => cached || caches.match("/index.html"))
+      )
     );
     return;
   }
@@ -66,6 +64,6 @@ self.addEventListener("fetch", (event) => {
           return response;
         })
         .catch(() => new Response("", { status: 504, statusText: "Offline" }));
-    }),
+    })
   );
 });

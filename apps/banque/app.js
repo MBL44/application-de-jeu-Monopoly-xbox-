@@ -83,7 +83,9 @@ function renderPlayers() {
   payer.value = [...payer.options].some((option) => option.value === selectedPayer)
     ? selectedPayer
     : payer.options[0]?.value || "";
-  receiver.value = [...receiver.options].some((option) => option.value === selectedReceiver) ? selectedReceiver : game.players[0].id;
+  receiver.value = [...receiver.options].some((option) => option.value === selectedReceiver)
+    ? selectedReceiver
+    : game.players[0].id;
   if (receiver.value === payer.value && payer.value !== BANK_ID) receiver.value = BANK_ID;
   if (receiver.value === BANK_ID && payer.value === BANK_ID) receiver.value = game.players[0].id;
 
@@ -103,9 +105,11 @@ function renderCardPaymentTargets() {
   const selectedReceiver = receiver.value;
   const payerId = document.querySelector("#account-player").value;
   receiver.replaceChildren(new Option("Banque", BANK_ID));
-  game.players.filter((player) => player.id !== payerId).forEach((player) => {
-    receiver.add(new Option(player.name, player.id));
-  });
+  game.players
+    .filter((player) => player.id !== payerId)
+    .forEach((player) => {
+      receiver.add(new Option(player.name, player.id));
+    });
   receiver.value = [...receiver.options].some((option) => option.value === selectedReceiver)
     ? selectedReceiver
     : BANK_ID;
@@ -153,11 +157,14 @@ function renderAccounts() {
   const cardLocked = player.cardLocked;
   document.querySelector("#card-status").textContent = cardLocked ? "Carte verrouillée" : "Carte active";
   document.querySelector("#card-status").classList.toggle("card-locked", cardLocked);
-  document.querySelector("#toggle-card").textContent = cardLocked ? "Déverrouiller la carte fictive" : "Verrouiller la carte";
+  document.querySelector("#toggle-card").textContent = cardLocked
+    ? "Déverrouiller la carte fictive"
+    : "Verrouiller la carte";
 
   const now = new Date();
   const monthlySpend = monthlyCardSpend(player.id, now);
-  document.querySelector("#monthly-spend").textContent = `${money(monthlySpend)} / ${money(MONTHLY_CARD_LIMIT)}`;
+  document.querySelector("#monthly-spend").textContent =
+    `${money(monthlySpend)} / ${money(MONTHLY_CARD_LIMIT)}`;
   document.querySelector("#monthly-progress").value = Math.min(MONTHLY_CARD_LIMIT, monthlySpend);
   document.querySelector("#card-payment-submit").disabled = cardLocked || monthlySpend >= MONTHLY_CARD_LIMIT;
   renderCardPaymentTargets();
@@ -173,15 +180,19 @@ function transactionDescription(transaction) {
 function renderHistory() {
   const list = document.querySelector("#history-list");
   const query = document.querySelector("#history-search").value.trim().toLocaleLowerCase("fr-FR");
-  const rows = [...game.history].reverse().map((transaction) => {
-    const internal = transaction.metadata?.action === "account-transfer";
-    const title = internal
-      ? `Virement interne · ${playerName(game, transaction.metadata.playerId)}`
-      : `${playerName(game, transaction.from)} → ${playerName(game, transaction.to)}`;
-    return { transaction, title, description: transactionDescription(transaction) };
-  }).filter(({ transaction, title, description }) =>
-    !query || `${title} ${description} ${transaction.amount}`.toLocaleLowerCase("fr-FR").includes(query)
-  );
+  const rows = [...game.history]
+    .reverse()
+    .map((transaction) => {
+      const internal = transaction.metadata?.action === "account-transfer";
+      const title = internal
+        ? `Virement interne · ${playerName(game, transaction.metadata.playerId)}`
+        : `${playerName(game, transaction.from)} → ${playerName(game, transaction.to)}`;
+      return { transaction, title, description: transactionDescription(transaction) };
+    })
+    .filter(
+      ({ transaction, title, description }) =>
+        !query || `${title} ${description} ${transaction.amount}`.toLocaleLowerCase("fr-FR").includes(query)
+    );
 
   list.replaceChildren();
   rows.slice(0, 40).forEach(({ transaction, title, description }) => {
@@ -213,15 +224,21 @@ function render() {
   if (!game) return;
   document.querySelector("#player-count").textContent = `${game.players.length} joueurs`;
   const featuredPlayer = playerById(game.players[game.activePlayer]?.id) || game.players[0];
-  document.querySelector("#welcome-heading").textContent = `Bonjour ${featuredPlayer.name}, vos finances en un coup d'œil.`;
-  const lastActivity = game.history.reduce((latest, item) => Math.max(latest, Number(item.timestamp) || 0), game.updatedAt || 0);
-  document.querySelector("#last-updated").textContent = `Dernière mise à jour : ${new Date(lastActivity || Date.now()).toLocaleString("fr-FR")}`;
+  document.querySelector("#welcome-heading").textContent =
+    `Bonjour ${featuredPlayer.name}, vos finances en un coup d'œil.`;
+  const lastActivity = game.history.reduce(
+    (latest, item) => Math.max(latest, Number(item.timestamp) || 0),
+    game.updatedAt || 0
+  );
+  document.querySelector("#last-updated").textContent =
+    `Dernière mise à jour : ${new Date(lastActivity || Date.now()).toLocaleString("fr-FR")}`;
   renderPlayers();
   renderAccounts();
   renderHistory();
   if (isSpectatorGame(game.gameId)) {
-    document.querySelectorAll("main button, main input, main select, main textarea")
-      .forEach((control) => { control.disabled = true; });
+    document.querySelectorAll("main button, main input, main select, main textarea").forEach((control) => {
+      control.disabled = true;
+    });
   }
 }
 
@@ -230,27 +247,38 @@ try {
   if (game) {
     initializePlayerAccounts(game.players);
     saveGame(game);
-    if (game.gameId) connectGameEvents(game, (updatedGame) => {
-      game = updatedGame;
-      initializePlayerAccounts(game.players);
-      render();
-    }).catch((error) => showMessage(`Connexion à la partie impossible : ${error.message}`));
+    if (game.gameId)
+      connectGameEvents(game, (updatedGame) => {
+        game = updatedGame;
+        initializePlayerAccounts(game.players);
+        render();
+      }).catch((error) => showMessage(`Connexion à la partie impossible : ${error.message}`));
   }
 } catch (error) {
   showMessage(`Impossible de charger la partie : ${error.message}`);
 }
 render();
-if (!game) restoreLastGame((updatedGame) => {
-  game = updatedGame;
-  initializePlayerAccounts(game.players);
-  render();
-}).catch((error) => showMessage(`Reprise de la partie impossible : ${error.message}`));
+if (!game)
+  restoreLastGame((updatedGame) => {
+    game = updatedGame;
+    initializePlayerAccounts(game.players);
+    render();
+  }).catch((error) => showMessage(`Reprise de la partie impossible : ${error.message}`));
 
 document.querySelector("#setup-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const names = document.querySelector("#player-names").value.split(/\r?\n/).map((name) => name.trim()).filter(Boolean);
+  const names = document
+    .querySelector("#player-names")
+    .value.split(/\r?\n/)
+    .map((name) => name.trim())
+    .filter(Boolean);
   const balance = Number(document.querySelector("#starting-balance").value);
-  if (names.length < 2 || names.length > 6 || names.some((name) => name.length > 24) || new Set(names.map((name) => name.toLocaleLowerCase("fr-FR"))).size !== names.length) {
+  if (
+    names.length < 2 ||
+    names.length > 6 ||
+    names.some((name) => name.length > 24) ||
+    new Set(names.map((name) => name.toLocaleLowerCase("fr-FR"))).size !== names.length
+  ) {
     showMessage("Saisissez entre 2 et 6 noms de joueurs uniques.");
     return;
   }
@@ -280,7 +308,9 @@ document.querySelector("#setup-form").addEventListener("submit", (event) => {
     boardLog: [],
     updatedAt: Date.now(),
   };
-  game.players.forEach((player) => { game.positions[player.id] = 0; });
+  game.players.forEach((player) => {
+    game.positions[player.id] = 0;
+  });
   try {
     saveGame(game);
     showMessage("La partie est créée et sauvegardée sur cet appareil.", true);
@@ -303,7 +333,7 @@ document.querySelector("#transaction-form").addEventListener("submit", (event) =
       document.querySelector("#payer").value,
       document.querySelector("#receiver").value,
       Number(document.querySelector("#amount").value),
-      document.querySelector("#description").value.trim(),
+      document.querySelector("#description").value.trim()
     );
     event.target.reset();
     showMessage("Opération enregistrée.", true);
@@ -340,7 +370,9 @@ document.querySelector("#card-payment-form").addEventListener("submit", (event) 
   }
   const remaining = MONTHLY_CARD_LIMIT - monthlyCardSpend(player.id);
   if (!Number.isSafeInteger(amount) || amount <= 0 || amount > remaining) {
-    showMessage(`Le paiement doit être valide et ne pas dépasser le plafond restant de ${money(Math.max(0, remaining))}.`);
+    showMessage(
+      `Le paiement doit être valide et ne pas dépasser le plafond restant de ${money(Math.max(0, remaining))}.`
+    );
     return;
   }
   try {
@@ -350,7 +382,7 @@ document.querySelector("#card-payment-form").addEventListener("submit", (event) 
       receiver,
       amount,
       document.querySelector("#card-payment-description").value.trim() || "Paiement par carte fictive",
-      { action: "card-payment" },
+      { action: "card-payment" }
     );
     event.target.reset();
     showMessage("Paiement fictif effectué.", true);
@@ -369,7 +401,14 @@ document.querySelector("#savings-form").addEventListener("submit", (event) => {
   const sourceField = accountFields[from];
   const targetField = accountFields[to];
   const player = playerById(playerId);
-  if (!player || !sourceField || !targetField || from === to || !Number.isSafeInteger(amount) || amount <= 0) {
+  if (
+    !player ||
+    !sourceField ||
+    !targetField ||
+    from === to ||
+    !Number.isSafeInteger(amount) ||
+    amount <= 0
+  ) {
     showMessage("Choisissez deux comptes différents et un montant valide.");
     return;
   }
@@ -429,12 +468,16 @@ document.querySelector("#export-history").addEventListener("click", () => {
   game.history.forEach((transaction) => {
     rows.push([
       new Date(transaction.timestamp || Date.now()).toLocaleString("fr-FR"),
-      transaction.metadata?.action === "account-transfer" ? playerName(game, transaction.metadata.playerId) : playerName(game, transaction.from),
+      transaction.metadata?.action === "account-transfer"
+        ? playerName(game, transaction.metadata.playerId)
+        : playerName(game, transaction.from),
       transactionDescription(transaction),
       String(transaction.amount),
     ]);
   });
-  const csv = rows.map((row) => row.map((field) => `"${String(field).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const csv = rows
+    .map((row) => row.map((field) => `"${String(field).replace(/"/g, '""')}"`).join(";"))
+    .join("\r\n");
   const url = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
@@ -457,7 +500,8 @@ document.querySelector("#undo").addEventListener("click", () => {
       if (transaction.changes?.[player.id]) player.balance -= transaction.changes[player.id];
     });
     if (metadata.action === "property-purchase") delete updatedGame.owners[metadata.propertyId];
-    if (metadata.action === "property-build") updatedGame.buildings[metadata.propertyId] = metadata.previousBuilding;
+    if (metadata.action === "property-build")
+      updatedGame.buildings[metadata.propertyId] = metadata.previousBuilding;
     if (metadata.action === "property-mortgage") delete updatedGame.mortgages[metadata.propertyId];
     if (metadata.action === "property-unmortgage") updatedGame.mortgages[metadata.propertyId] = true;
     if (metadata.action === "property-trade") {
@@ -465,14 +509,22 @@ document.querySelector("#undo").addEventListener("click", () => {
       const offer = updatedGame.tradeOffers.find((item) => item.id === metadata.offerId);
       if (offer) {
         offer.status = "En attente";
-        offer.history.push({ status: offer.status, date: new Date().toLocaleString("fr-FR"), note: "Échange annulé" });
+        offer.history.push({
+          status: offer.status,
+          date: new Date().toLocaleString("fr-FR"),
+          note: "Échange annulé",
+        });
       }
       const counter = metadata.counterTo
         ? updatedGame.tradeOffers.find((item) => item.id === metadata.counterTo)
         : null;
       if (counter) {
         counter.status = "Contre-offre reçue";
-        counter.history.push({ status: counter.status, date: new Date().toLocaleString("fr-FR"), note: "Échange annulé" });
+        counter.history.push({
+          status: counter.status,
+          date: new Date().toLocaleString("fr-FR"),
+          note: "Échange annulé",
+        });
       }
     }
     if (metadata.action === "property-installment") {
@@ -482,11 +534,14 @@ document.querySelector("#undo").addEventListener("click", () => {
       else delete updatedGame.owners[metadata.propertyId];
     }
   }
-  if (updatedGame.players.some((player) =>
-    !Number.isSafeInteger(player.balance) ||
-    !Number.isSafeInteger(player.savingsBalance) ||
-    !Number.isSafeInteger(player.projectBalance)
-  )) {
+  if (
+    updatedGame.players.some(
+      (player) =>
+        !Number.isSafeInteger(player.balance) ||
+        !Number.isSafeInteger(player.savingsBalance) ||
+        !Number.isSafeInteger(player.projectBalance)
+    )
+  ) {
     showMessage("Cette annulation est incompatible avec les soldes actuels.");
     return;
   }
@@ -508,7 +563,9 @@ document.querySelector("#undo").addEventListener("click", () => {
       try {
         localStorage.setItem(getScopedStorageKey(TRAVEL_BOOKINGS_KEY), previousBookings);
       } catch (restoreError) {
-        showMessage(`L'annulation a échoué (${error.message}) et la réservation n'a pas pu être restaurée (${restoreError.message}).`);
+        showMessage(
+          `L'annulation a échoué (${error.message}) et la réservation n'a pas pu être restaurée (${restoreError.message}).`
+        );
         return;
       }
     }

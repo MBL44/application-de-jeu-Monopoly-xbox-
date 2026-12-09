@@ -23,10 +23,13 @@ export async function POST(request, { params }) {
         await removeBrowserSessionMembership(request, room._id);
         return Response.json({ gameId: room._id, deleted: true });
       }
-      await rooms.updateOne({ _id: room._id, status: "waiting", revision: room.revision }, {
-        $set: { players, hostPlayerId, updatedAt: Date.now() },
-        $inc: { revision: 1 },
-      });
+      await rooms.updateOne(
+        { _id: room._id, status: "waiting", revision: room.revision },
+        {
+          $set: { players, hostPlayerId, updatedAt: Date.now() },
+          $inc: { revision: 1 },
+        }
+      );
     } else if (room.status === "running") {
       const state = room.state;
       const player = state.players.find((item) => item.id === member.id);
@@ -42,20 +45,22 @@ export async function POST(request, { params }) {
           }
         }
       }
-      await rooms.updateOne({ _id: room._id, status: "running", revision: room.revision }, {
-        $set: {
-          state,
-          "players.$[player].abandoned": true,
-          "players.$[player].connected": false,
-          updatedAt: Date.now(),
+      await rooms.updateOne(
+        { _id: room._id, status: "running", revision: room.revision },
+        {
+          $set: {
+            state,
+            "players.$[player].abandoned": true,
+            "players.$[player].connected": false,
+            updatedAt: Date.now(),
+          },
+          $inc: { revision: 1 },
         },
-        $inc: { revision: 1 },
-      }, { arrayFilters: [{ "player.id": member.id }] });
+        { arrayFilters: [{ "player.id": member.id }] }
+      );
     }
     await removeBrowserSessionMembership(request, room._id);
-    return Response.json(
-      { room: publicRoom(await findRoom(room._id)) },
-    );
+    return Response.json({ room: publicRoom(await findRoom(room._id)) });
   } catch (error) {
     return apiError(error);
   }

@@ -24,11 +24,12 @@ export function loadGame() {
     !Array.isArray(game.history) ||
     game.players.length < 2 ||
     game.players.length > 6 ||
-    game.players.some((player) =>
-      !player ||
-      typeof player.id !== "string" ||
-      typeof player.name !== "string" ||
-      !Number.isSafeInteger(player.balance)
+    game.players.some(
+      (player) =>
+        !player ||
+        typeof player.id !== "string" ||
+        typeof player.name !== "string" ||
+        !Number.isSafeInteger(player.balance)
     )
   ) {
     throw new Error("La partie sauvegardée est invalide.");

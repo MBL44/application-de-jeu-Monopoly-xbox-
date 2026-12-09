@@ -15,7 +15,9 @@ const APP_PATHS = {
 };
 const selectedApp = process.argv[2];
 if (selectedApp && !Object.prototype.hasOwnProperty.call(APP_PATHS, selectedApp)) {
-  console.error(`Application inconnue : ${selectedApp}. Choisissez banque, voyages, declaration, pay ou parties.`);
+  console.error(
+    `Application inconnue : ${selectedApp}. Choisissez banque, voyages, declaration, pay ou parties.`
+  );
   process.exit(1);
 }
 
@@ -64,6 +66,8 @@ attachMultiplayer(server);
 const host = process.env.HOST || "127.0.0.1";
 server.listen(port, host, () => {
   const displayHost = host === "0.0.0.0" ? "localhost" : host;
-  console.log(`CITADELLE disponible sur http://${displayHost}:${port}${selectedApp ? ` (${selectedApp})` : ""}`);
+  console.log(
+    `CITADELLE disponible sur http://${displayHost}:${port}${selectedApp ? ` (${selectedApp})` : ""}`
+  );
   console.log("Appuyez sur Ctrl+C pour arrêter le serveur.");
 });

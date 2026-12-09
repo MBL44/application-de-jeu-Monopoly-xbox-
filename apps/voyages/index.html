@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="Découvrez et réservez des séjours fictifs avec les fonds de votre partie CITADELLE.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta
+      name="description"
+      content="Découvrez et réservez des séjours fictifs avec les fonds de votre partie CITADELLE."
+    />
     <title>CITADELLE Voyages</title>
-    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
-    <link rel="manifest" href="../../manifest.webmanifest">
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../shared/standalone.css">
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../shared/standalone.css" />
     <script type="module" src="app.js"></script>
     <script src="../shared/gamepad.js"></script>
     <script src="../shared/register-sw.js"></script>
@@ -18,60 +21,135 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CITADELLE <span>VOYAGES</span></span></a>
+        <a class="brand" href="../../index.html"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CITADELLE <span>VOYAGES</span></span></a
+        >
         <nav class="app-nav" aria-label="Applications">
-          <a href="../../index.html#hub">Hub</a><a href="../banque/index.html">Banque</a><a href="../declaration/index.html">Déclaration</a><a href="../pay/index.html">Pay</a>
+          <a href="../../index.html#hub">Hub</a><a href="../banque/index.html">Banque</a
+          ><a href="../declaration/index.html">Déclaration</a><a href="../pay/index.html">Pay</a>
         </nav>
         <div class="demo-pill"><span class="status-dot" aria-hidden="true"></span> Démonstration</div>
       </header>
       <main class="standalone-content">
-        <section class="standalone-heading"><div><p class="eyebrow">SÉJOURS & ESCALES</p><h1>La prochaine étape <span>vous attend.</span></h1><p>Choisissez une escapade et réglez-la avec les fonds fictifs de votre partie.</p></div><span class="module-stamp">CITADELLE · VOYAGES</span></section>
-        <div class="demo-banner standalone-banner"><span class="banner-icon" aria-hidden="true">i</span><span>Catalogue et réservations fictifs : aucun séjour réel ni paiement réel.</span></div>
+        <section class="standalone-heading">
+          <div>
+            <p class="eyebrow">SÉJOURS & ESCALES</p>
+            <h1>La prochaine étape <span>vous attend.</span></h1>
+            <p>Choisissez une escapade et réglez-la avec les fonds fictifs de votre partie.</p>
+          </div>
+          <span class="module-stamp">CITADELLE · VOYAGES</span>
+        </section>
+        <div class="demo-banner standalone-banner">
+          <span class="banner-icon" aria-hidden="true">i</span
+          ><span>Catalogue et réservations fictifs : aucun séjour réel ni paiement réel.</span>
+        </div>
         <div id="travel-list" class="travel-catalog"></div>
         <div class="standalone-grid travel-booking-layout">
-          <section class="panel standalone-panel"><p class="eyebrow">RÉSERVER UN SÉJOUR</p><h2>Votre compte de jeu</h2>
+          <section class="panel standalone-panel">
+            <p class="eyebrow">RÉSERVER UN SÉJOUR</p>
+            <h2>Votre compte de jeu</h2>
             <form id="booking-form" class="standalone-form">
-              <label class="field-label" for="traveler">Joueur</label><select id="traveler" required></select>
-              <label class="field-label" for="offer">Séjour</label><select id="offer" required></select>
+              <label class="field-label" for="traveler">Joueur</label
+              ><select id="traveler" required></select>
+              <label class="field-label" for="offer">Séjour</label
+              ><select id="offer" required></select>
               <p id="booking-total" class="game-subtitle">Sélectionnez un séjour.</p>
-              <button class="primary-button" type="submit">Confirmer la réservation fictive <span aria-hidden="true">→</span></button>
+              <button class="primary-button" type="submit">
+                Confirmer la réservation fictive <span aria-hidden="true">→</span>
+              </button>
             </form>
           </section>
-          <section class="panel standalone-panel"><p class="eyebrow">VOTRE CARNET</p><h2>Réservations</h2><ol id="bookings-list" class="standalone-list"></ol><p id="empty-bookings" class="standalone-empty">Vos réservations apparaîtront ici.</p></section>
+          <section class="panel standalone-panel">
+            <p class="eyebrow">VOTRE CARNET</p>
+            <h2>Réservations</h2>
+            <ol id="bookings-list" class="standalone-list"></ol>
+            <p id="empty-bookings" class="standalone-empty">Vos réservations apparaîtront ici.</p>
+          </section>
         </div>
         <section class="travel-properties-section">
-          <div class="property-section-heading"><div><p class="eyebrow">PATRIMOINE & LOYERS</p><h2>Le voyage de vos propriétés</h2><p>Gérez vos titres et revenus immobiliers dans cette simulation de la partie.</p></div><label class="property-player-field">Joueur actif<select id="property-player" aria-label="Joueur qui gère les propriétés"></select></label></div>
-          <div class="property-stock panel"><span>Maisons disponibles <strong id="houses-stock">32</strong> / 32</span><span>Hôtels disponibles <strong id="hotels-stock">12</strong> / 12</span><span id="property-portfolio-total">0 titre possédé</span></div>
+          <div class="property-section-heading">
+            <div>
+              <p class="eyebrow">PATRIMOINE & LOYERS</p>
+              <h2>Le voyage de vos propriétés</h2>
+              <p>Gérez vos titres et revenus immobiliers dans cette simulation de la partie.</p>
+            </div>
+            <label class="property-player-field"
+              >Joueur actif<select id="property-player" aria-label="Joueur qui gère les propriétés"></select
+            ></label>
+          </div>
+          <div class="property-stock panel">
+            <span>Maisons disponibles <strong id="houses-stock">32</strong> / 32</span
+            ><span>Hôtels disponibles <strong id="hotels-stock">12</strong> / 12</span
+            ><span id="property-portfolio-total">0 titre possédé</span>
+          </div>
           <div id="property-list" class="voyage-property-grid"></div>
         </section>
         <div class="standalone-grid voyage-operations">
-          <section class="panel standalone-panel"><p class="eyebrow">PERCEVOIR UN LOYER</p><h2>Réclamation de loyer</h2><p class="form-help">Déclarez l'arrivée sur une propriété détenue par un adversaire. Le virement est fictif et immédiat.</p>
+          <section class="panel standalone-panel">
+            <p class="eyebrow">PERCEVOIR UN LOYER</p>
+            <h2>Réclamation de loyer</h2>
+            <p class="form-help">
+              Déclarez l'arrivée sur une propriété détenue par un adversaire. Le virement est fictif et
+              immédiat.
+            </p>
             <form id="rent-form" class="standalone-form">
-              <label class="field-label" for="rent-player">Joueur qui paie</label><select id="rent-player" required></select>
-              <label class="field-label" for="rent-property">Propriété concernée</label><select id="rent-property" required></select>
-              <label class="field-label" for="rent-dice">Total des dés (compagnies seulement)</label><input id="rent-dice" type="number" min="2" max="12" value="7" required>
+              <label class="field-label" for="rent-player">Joueur qui paie</label
+              ><select id="rent-player" required></select>
+              <label class="field-label" for="rent-property">Propriété concernée</label
+              ><select id="rent-property" required></select>
+              <label class="field-label" for="rent-dice">Total des dés (compagnies seulement)</label
+              ><input id="rent-dice" type="number" min="2" max="12" value="7" required />
               <p id="rent-amount" class="game-subtitle">Sélectionnez une propriété.</p>
-              <button class="primary-button" type="submit">Réclamer le loyer fictif <span aria-hidden="true">→</span></button>
+              <button class="primary-button" type="submit">
+                Réclamer le loyer fictif <span aria-hidden="true">→</span>
+              </button>
             </form>
           </section>
-          <section class="panel standalone-panel"><p class="eyebrow">NÉGOCIATIONS</p><h2>Proposer un échange</h2>
+          <section class="panel standalone-panel">
+            <p class="eyebrow">NÉGOCIATIONS</p>
+            <h2>Proposer un échange</h2>
             <form id="trade-form" class="standalone-form">
-              <label class="field-label" for="trade-seller">Propriétaire vendeur</label><select id="trade-seller" required></select>
-              <label class="field-label" for="trade-property">Propriété nue à proposer</label><select id="trade-property" required></select>
-              <label class="field-label" for="trade-buyer">Joueur destinataire</label><select id="trade-buyer" required></select>
-              <label class="field-label" for="trade-price">Prix de l'échange</label><input id="trade-price" type="number" min="1" max="999999999" step="1" required>
-              <button class="primary-button" type="submit">Envoyer l'offre fictive <span aria-hidden="true">→</span></button>
+              <label class="field-label" for="trade-seller">Propriétaire vendeur</label
+              ><select id="trade-seller" required></select>
+              <label class="field-label" for="trade-property">Propriété nue à proposer</label
+              ><select id="trade-property" required></select>
+              <label class="field-label" for="trade-buyer">Joueur destinataire</label
+              ><select id="trade-buyer" required></select>
+              <label class="field-label" for="trade-price">Prix de l'échange</label
+              ><input id="trade-price" type="number" min="1" max="999999999" step="1" required />
+              <button class="primary-button" type="submit">
+                Envoyer l'offre fictive <span aria-hidden="true">→</span>
+              </button>
             </form>
           </section>
         </div>
-        <section class="panel standalone-panel offers-panel"><p class="eyebrow">FIL DES OFFRES</p><h2>Échanges et contre-propositions</h2><ol id="trade-offers" class="standalone-list"></ol><p id="empty-offers" class="standalone-empty">Les offres entre joueurs apparaîtront ici.</p></section>
-        <section class="panel standalone-panel auction-panel"><div class="panel-heading"><div><p class="eyebrow">VENTE AUX ENCHÈRES</p><h2>Propriété refusée ou cédée</h2></div><span class="status-chip">Mise minimale 10 M · +10 M</span></div>
-          <form id="auction-form" class="auction-form"><label class="field-label" for="auction-property">Propriété disponible</label><select id="auction-property" required></select><button class="quiet-button" type="submit">Ouvrir une enchère de 60 s</button></form>
+        <section class="panel standalone-panel offers-panel">
+          <p class="eyebrow">FIL DES OFFRES</p>
+          <h2>Échanges et contre-propositions</h2>
+          <ol id="trade-offers" class="standalone-list"></ol>
+          <p id="empty-offers" class="standalone-empty">Les offres entre joueurs apparaîtront ici.</p>
+        </section>
+        <section class="panel standalone-panel auction-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">VENTE AUX ENCHÈRES</p>
+              <h2>Propriété refusée ou cédée</h2>
+            </div>
+            <span class="status-chip">Mise minimale 10 M · +10 M</span>
+          </div>
+          <form id="auction-form" class="auction-form">
+            <label class="field-label" for="auction-property">Propriété disponible</label
+            ><select id="auction-property" required></select
+            ><button class="quiet-button" type="submit">Ouvrir une enchère de 60 s</button>
+          </form>
           <div id="auction-active" class="auction-active" hidden></div>
         </section>
         <p id="message" class="standalone-message" role="status" aria-live="polite"></p>
       </main>
-      <footer class="footer"><span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Voyages · Réservations locales</span></footer>
+      <footer class="footer">
+        <span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Voyages · Réservations locales</span>
+      </footer>
     </div>
   </body>
 </html>

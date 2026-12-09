@@ -13,9 +13,7 @@ const pages = [
   "apps/parties/index.html",
 ];
 
-const manifest = JSON.parse(
-  fs.readFileSync(path.join(repositoryRoot, "manifest.webmanifest"), "utf8"),
-);
+const manifest = JSON.parse(fs.readFileSync(path.join(repositoryRoot, "manifest.webmanifest"), "utf8"));
 
 if (!manifest.name || !manifest.start_url || !Array.isArray(manifest.icons)) {
   throw new Error("Manifeste PWA incomplet.");

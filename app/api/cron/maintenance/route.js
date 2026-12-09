@@ -12,30 +12,33 @@ export async function GET(request) {
   try {
     const rooms = (await getDatabase()).collection("rooms");
     const now = Date.now();
-    const expired = await rooms.find({
-      status: "running",
-      lifecycle: { $ne: "archived" },
-      $or: [
-        { gameEndsAt: { $lte: now } },
-        { turnDeadlineAt: { $lte: now } },
-      ],
-    }).limit(100).toArray();
+    const expired = await rooms
+      .find({
+        status: "running",
+        lifecycle: { $ne: "archived" },
+        $or: [{ gameEndsAt: { $lte: now } }, { turnDeadlineAt: { $lte: now } }],
+      })
+      .limit(100)
+      .toArray();
     let processed = 0;
     for (const room of expired) {
       if (room.gameEndsAt && room.gameEndsAt <= now) {
-        await rooms.updateOne({ _id: room._id, status: "running", revision: room.revision }, {
-          $set: {
-            status: "finished",
-            finishedAt: now,
-            finishReason: "time-limit",
-            results: makeResults(room.state, room.players),
-            "state.status": "finished",
-            "state.finishedAt": now,
-            turnDeadlineAt: null,
-            updatedAt: now,
-          },
-          $inc: { revision: 1 },
-        });
+        await rooms.updateOne(
+          { _id: room._id, status: "running", revision: room.revision },
+          {
+            $set: {
+              status: "finished",
+              finishedAt: now,
+              finishReason: "time-limit",
+              results: makeResults(room.state, room.players),
+              "state.status": "finished",
+              "state.finishedAt": now,
+              turnDeadlineAt: null,
+              updatedAt: now,
+            },
+            $inc: { revision: 1 },
+          }
+        );
       } else if (room.turnDeadlineAt && room.turnDeadlineAt <= now && room.state?.players?.length) {
         const state = room.state;
         let next = state.activePlayer;
@@ -46,15 +49,25 @@ export async function GET(request) {
         state.activePlayer = next;
         state.turnNumber = (Number(state.turnNumber) || 0) + 1;
         state.syncRevision = room.revision + 1;
-        await rooms.updateOne({ _id: room._id, status: "running", revision: room.revision }, {
-          $set: {
-            state,
-            revision: room.revision + 1,
-            turnDeadlineAt: room.settings.turnDurationSeconds ? now + room.settings.turnDurationSeconds * 1000 : null,
-            updatedAt: now,
-          },
-          $push: { events: { $each: [{ type: "game:turn-timeout", at: now, revision: room.revision + 1 }], $slice: -500 } },
-        });
+        await rooms.updateOne(
+          { _id: room._id, status: "running", revision: room.revision },
+          {
+            $set: {
+              state,
+              revision: room.revision + 1,
+              turnDeadlineAt: room.settings.turnDurationSeconds
+                ? now + room.settings.turnDurationSeconds * 1000
+                : null,
+              updatedAt: now,
+            },
+            $push: {
+              events: {
+                $each: [{ type: "game:turn-timeout", at: now, revision: room.revision + 1 }],
+                $slice: -500,
+              },
+            },
+          }
+        );
       }
       processed += 1;
     }

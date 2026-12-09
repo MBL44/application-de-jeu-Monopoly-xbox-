@@ -18,52 +18,331 @@ const MAX_AMOUNT = 999999999;
 const VALID_VIEWS = ["hub", "board", "bank", "properties", "travel", "authority", "pay", "admin"];
 
 const BOARD_TILES = [
-  "Départ", "Allée des Jardins", "Caisse du quartier", "Rue des Sources", "Contribution municipale",
-  "Port Aurore", "Rue des Étoiles", "Événement", "Avenue des Pins", "Avenue Centrale",
-  "Caserne / simple visite", "Boulevard des Érables", "Service électrique", "Avenue des Roses",
-  "Rue des Cerisiers", "Port Boréal", "Avenue Mélodie", "Caisse du quartier", "Boulevard des Artistes",
-  "Place des Lanternes", "Place tranquille", "Avenue Horizon", "Événement", "Boulevard des Collines",
-  "Avenue des Ormes", "Port du Nord", "Quartier des Archives", "Place du Marché",
-  "Service des eaux", "Rue des Tisserands", "Direction la caserne", "Avenue du Lac", "Avenue du Château",
-  "Caisse du quartier", "Boulevard des Hibiscus", "Port Delta", "Événement",
-  "Avenue des Lumières", "Taxe culturelle", "Rue du Lys",
+  "Départ",
+  "Allée des Jardins",
+  "Caisse du quartier",
+  "Rue des Sources",
+  "Contribution municipale",
+  "Port Aurore",
+  "Rue des Étoiles",
+  "Événement",
+  "Avenue des Pins",
+  "Avenue Centrale",
+  "Caserne / simple visite",
+  "Boulevard des Érables",
+  "Service électrique",
+  "Avenue des Roses",
+  "Rue des Cerisiers",
+  "Port Boréal",
+  "Avenue Mélodie",
+  "Caisse du quartier",
+  "Boulevard des Artistes",
+  "Place des Lanternes",
+  "Place tranquille",
+  "Avenue Horizon",
+  "Événement",
+  "Boulevard des Collines",
+  "Avenue des Ormes",
+  "Port du Nord",
+  "Quartier des Archives",
+  "Place du Marché",
+  "Service des eaux",
+  "Rue des Tisserands",
+  "Direction la caserne",
+  "Avenue du Lac",
+  "Avenue du Château",
+  "Caisse du quartier",
+  "Boulevard des Hibiscus",
+  "Port Delta",
+  "Événement",
+  "Avenue des Lumières",
+  "Taxe culturelle",
+  "Rue du Lys",
 ];
 
 const PROPERTIES = [
-  { id: "belleville", name: "Allée des Jardins", group: "Marron", color: "brown", price: 60, houseCost: 50, tile: 1 },
-  { id: "lecourbe", name: "Rue des Sources", group: "Marron", color: "brown", price: 60, houseCost: 50, tile: 3 },
-  { id: "vaugirard", name: "Rue des Étoiles", group: "Bleu clair", color: "light-blue", price: 100, houseCost: 50, tile: 6 },
-  { id: "courcelles", name: "Avenue des Pins", group: "Bleu clair", color: "light-blue", price: 100, houseCost: 50, tile: 8 },
-  { id: "republique", name: "Avenue Centrale", group: "Bleu clair", color: "light-blue", price: 120, houseCost: 50, tile: 9 },
-  { id: "villette", name: "Boulevard des Érables", group: "Rose", color: "pink", price: 140, houseCost: 100, tile: 11 },
-  { id: "neuilly", name: "Avenue des Roses", group: "Rose", color: "pink", price: 140, houseCost: 100, tile: 13 },
-  { id: "paradis", name: "Rue des Cerisiers", group: "Rose", color: "pink", price: 160, houseCost: 100, tile: 14 },
-  { id: "mozart", name: "Avenue Mélodie", group: "Orange", color: "orange", price: 180, houseCost: 100, tile: 16 },
-  { id: "saint-michel", name: "Boulevard des Artistes", group: "Orange", color: "orange", price: 180, houseCost: 100, tile: 18 },
-  { id: "pigalle", name: "Place des Lanternes", group: "Orange", color: "orange", price: 200, houseCost: 100, tile: 19 },
-  { id: "matignon", name: "Avenue Horizon", group: "Rouge", color: "red", price: 220, houseCost: 150, tile: 21 },
-  { id: "malesherbes", name: "Boulevard des Collines", group: "Rouge", color: "red", price: 220, houseCost: 150, tile: 23 },
-  { id: "henri-martin", name: "Avenue des Ormes", group: "Rouge", color: "red", price: 240, houseCost: 150, tile: 24 },
-  { id: "faubourg", name: "Quartier des Archives", group: "Jaune", color: "yellow", price: 260, houseCost: 150, tile: 26 },
-  { id: "bourse", name: "Place du Marché", group: "Jaune", color: "yellow", price: 260, houseCost: 150, tile: 27 },
-  { id: "lafayette", name: "Rue des Tisserands", group: "Jaune", color: "yellow", price: 280, houseCost: 150, tile: 29 },
-  { id: "breteuil", name: "Avenue du Lac", group: "Vert", color: "green", price: 300, houseCost: 200, tile: 31 },
-  { id: "foch", name: "Avenue du Château", group: "Vert", color: "green", price: 320, houseCost: 200, tile: 32 },
-  { id: "capucines", name: "Boulevard des Hibiscus", group: "Vert", color: "green", price: 320, houseCost: 200, tile: 34 },
-  { id: "champs-elysees", name: "Avenue des Lumières", group: "Bleu foncé", color: "dark-blue", price: 350, houseCost: 200, tile: 37 },
-  { id: "paix", name: "Rue du Lys", group: "Bleu foncé", color: "dark-blue", price: 400, houseCost: 200, tile: 39 },
-  { id: "gare-montparnasse", name: "Port Aurore", group: "Ports", color: "rail", type: "station", price: 200, tile: 5 },
-  { id: "gare-lyon", name: "Port Boréal", group: "Ports", color: "rail", type: "station", price: 200, tile: 15 },
-  { id: "gare-nord", name: "Port du Nord", group: "Ports", color: "rail", type: "station", price: 200, tile: 25 },
-  { id: "gare-saint-lazare", name: "Port Delta", group: "Ports", color: "rail", type: "station", price: 200, tile: 35 },
-  { id: "electricite", name: "Service électrique", group: "Compagnies", color: "utility", type: "utility", price: 150, tile: 12 },
-  { id: "eaux", name: "Service des eaux", group: "Compagnies", color: "utility", type: "utility", price: 150, tile: 28 },
+  {
+    id: "belleville",
+    name: "Allée des Jardins",
+    group: "Marron",
+    color: "brown",
+    price: 60,
+    houseCost: 50,
+    tile: 1,
+  },
+  {
+    id: "lecourbe",
+    name: "Rue des Sources",
+    group: "Marron",
+    color: "brown",
+    price: 60,
+    houseCost: 50,
+    tile: 3,
+  },
+  {
+    id: "vaugirard",
+    name: "Rue des Étoiles",
+    group: "Bleu clair",
+    color: "light-blue",
+    price: 100,
+    houseCost: 50,
+    tile: 6,
+  },
+  {
+    id: "courcelles",
+    name: "Avenue des Pins",
+    group: "Bleu clair",
+    color: "light-blue",
+    price: 100,
+    houseCost: 50,
+    tile: 8,
+  },
+  {
+    id: "republique",
+    name: "Avenue Centrale",
+    group: "Bleu clair",
+    color: "light-blue",
+    price: 120,
+    houseCost: 50,
+    tile: 9,
+  },
+  {
+    id: "villette",
+    name: "Boulevard des Érables",
+    group: "Rose",
+    color: "pink",
+    price: 140,
+    houseCost: 100,
+    tile: 11,
+  },
+  {
+    id: "neuilly",
+    name: "Avenue des Roses",
+    group: "Rose",
+    color: "pink",
+    price: 140,
+    houseCost: 100,
+    tile: 13,
+  },
+  {
+    id: "paradis",
+    name: "Rue des Cerisiers",
+    group: "Rose",
+    color: "pink",
+    price: 160,
+    houseCost: 100,
+    tile: 14,
+  },
+  {
+    id: "mozart",
+    name: "Avenue Mélodie",
+    group: "Orange",
+    color: "orange",
+    price: 180,
+    houseCost: 100,
+    tile: 16,
+  },
+  {
+    id: "saint-michel",
+    name: "Boulevard des Artistes",
+    group: "Orange",
+    color: "orange",
+    price: 180,
+    houseCost: 100,
+    tile: 18,
+  },
+  {
+    id: "pigalle",
+    name: "Place des Lanternes",
+    group: "Orange",
+    color: "orange",
+    price: 200,
+    houseCost: 100,
+    tile: 19,
+  },
+  {
+    id: "matignon",
+    name: "Avenue Horizon",
+    group: "Rouge",
+    color: "red",
+    price: 220,
+    houseCost: 150,
+    tile: 21,
+  },
+  {
+    id: "malesherbes",
+    name: "Boulevard des Collines",
+    group: "Rouge",
+    color: "red",
+    price: 220,
+    houseCost: 150,
+    tile: 23,
+  },
+  {
+    id: "henri-martin",
+    name: "Avenue des Ormes",
+    group: "Rouge",
+    color: "red",
+    price: 240,
+    houseCost: 150,
+    tile: 24,
+  },
+  {
+    id: "faubourg",
+    name: "Quartier des Archives",
+    group: "Jaune",
+    color: "yellow",
+    price: 260,
+    houseCost: 150,
+    tile: 26,
+  },
+  {
+    id: "bourse",
+    name: "Place du Marché",
+    group: "Jaune",
+    color: "yellow",
+    price: 260,
+    houseCost: 150,
+    tile: 27,
+  },
+  {
+    id: "lafayette",
+    name: "Rue des Tisserands",
+    group: "Jaune",
+    color: "yellow",
+    price: 280,
+    houseCost: 150,
+    tile: 29,
+  },
+  {
+    id: "breteuil",
+    name: "Avenue du Lac",
+    group: "Vert",
+    color: "green",
+    price: 300,
+    houseCost: 200,
+    tile: 31,
+  },
+  {
+    id: "foch",
+    name: "Avenue du Château",
+    group: "Vert",
+    color: "green",
+    price: 320,
+    houseCost: 200,
+    tile: 32,
+  },
+  {
+    id: "capucines",
+    name: "Boulevard des Hibiscus",
+    group: "Vert",
+    color: "green",
+    price: 320,
+    houseCost: 200,
+    tile: 34,
+  },
+  {
+    id: "champs-elysees",
+    name: "Avenue des Lumières",
+    group: "Bleu foncé",
+    color: "dark-blue",
+    price: 350,
+    houseCost: 200,
+    tile: 37,
+  },
+  {
+    id: "paix",
+    name: "Rue du Lys",
+    group: "Bleu foncé",
+    color: "dark-blue",
+    price: 400,
+    houseCost: 200,
+    tile: 39,
+  },
+  {
+    id: "gare-montparnasse",
+    name: "Port Aurore",
+    group: "Ports",
+    color: "rail",
+    type: "station",
+    price: 200,
+    tile: 5,
+  },
+  {
+    id: "gare-lyon",
+    name: "Port Boréal",
+    group: "Ports",
+    color: "rail",
+    type: "station",
+    price: 200,
+    tile: 15,
+  },
+  {
+    id: "gare-nord",
+    name: "Port du Nord",
+    group: "Ports",
+    color: "rail",
+    type: "station",
+    price: 200,
+    tile: 25,
+  },
+  {
+    id: "gare-saint-lazare",
+    name: "Port Delta",
+    group: "Ports",
+    color: "rail",
+    type: "station",
+    price: 200,
+    tile: 35,
+  },
+  {
+    id: "electricite",
+    name: "Service électrique",
+    group: "Compagnies",
+    color: "utility",
+    type: "utility",
+    price: 150,
+    tile: 12,
+  },
+  {
+    id: "eaux",
+    name: "Service des eaux",
+    group: "Compagnies",
+    color: "utility",
+    type: "utility",
+    price: 150,
+    tile: 28,
+  },
 ];
 
 const TRAVEL_OFFERS = [
-  { id: "escale-paris", title: "Escapade parisienne", place: "Paris, France", nights: 2, price: 180, tone: "travel-paris", tag: "Séjour citadin" },
-  { id: "train-lyon", title: "Cap sur Lyon", place: "Lyon, France", nights: 1, price: 120, tone: "travel-lyon", tag: "Escale en train" },
-  { id: "weekend-cote", title: "Week-end en bord de mer", place: "Côte d'Azur, France", nights: 3, price: 260, tone: "travel-coast", tag: "Coup de cœur" },
+  {
+    id: "escale-paris",
+    title: "Escapade parisienne",
+    place: "Paris, France",
+    nights: 2,
+    price: 180,
+    tone: "travel-paris",
+    tag: "Séjour citadin",
+  },
+  {
+    id: "train-lyon",
+    title: "Cap sur Lyon",
+    place: "Lyon, France",
+    nights: 1,
+    price: 120,
+    tone: "travel-lyon",
+    tag: "Escale en train",
+  },
+  {
+    id: "weekend-cote",
+    title: "Week-end en bord de mer",
+    place: "Côte d'Azur, France",
+    nights: 3,
+    price: 260,
+    tone: "travel-coast",
+    tag: "Coup de cœur",
+  },
 ];
 
 const setupScreen = document.querySelector("#bank-setup-screen");
@@ -95,18 +374,21 @@ function loadGame() {
       !Array.isArray(parsed.history) ||
       parsed.players.length < 2 ||
       parsed.players.length > MAX_PLAYERS ||
-      parsed.players.some((player) =>
-        !player ||
-        typeof player.id !== "string" ||
-        typeof player.name !== "string" ||
-        !Number.isSafeInteger(player.balance)
+      parsed.players.some(
+        (player) =>
+          !player ||
+          typeof player.id !== "string" ||
+          typeof player.name !== "string" ||
+          !Number.isSafeInteger(player.balance)
       )
     ) {
       throw new Error("La partie sauvegardée est invalide.");
     }
 
     parsed.positions = parsed.positions || Object.fromEntries(parsed.players.map((player) => [player.id, 0]));
-    parsed.activePlayer = Number.isInteger(parsed.activePlayer) ? parsed.activePlayer % parsed.players.length : 0;
+    parsed.activePlayer = Number.isInteger(parsed.activePlayer)
+      ? parsed.activePlayer % parsed.players.length
+      : 0;
     parsed.doubles = parsed.doubles || {};
     parsed.owners = parsed.owners || {};
     parsed.buildings = parsed.buildings || {};
@@ -247,8 +529,9 @@ function renderAll() {
   renderPay();
   renderAdmin();
   if (isSpectatorGame(state?.gameId)) {
-    document.querySelectorAll("main button, main input, main select, main textarea")
-      .forEach((control) => { control.disabled = true; });
+    document.querySelectorAll("main button, main input, main select, main textarea").forEach((control) => {
+      control.disabled = true;
+    });
   }
 }
 
@@ -273,7 +556,8 @@ function addActivity(text) {
 }
 
 function recordTransaction(from, to, amount, description, metadata = {}) {
-  if (!state || from === to || !Number.isSafeInteger(amount) || amount <= 0 || amount > MAX_AMOUNT) return false;
+  if (!state || from === to || !Number.isSafeInteger(amount) || amount <= 0 || amount > MAX_AMOUNT)
+    return false;
 
   const payer = from !== BANK_ID ? playerById(from) : null;
   if (payer && payer.balance < amount) return false;
@@ -318,14 +602,16 @@ function renderHub() {
     !multiplayer || isSpectatorGame(state?.gameId) || state.status === "finished";
   document.querySelector("#hub-chat-text").disabled = isSpectatorGame(state?.gameId);
   renderHubChat(hubChatMessages);
-  const recent = active ? [
-    ...state.boardLog,
-    ...state.history.map((item) => ({
-      text: `${playerName(item.from)} → ${playerName(item.to)} · ${formatMoney(item.amount)}${item.description ? ` · ${item.description}` : ""}`,
-      time: item.time,
-      timestamp: item.timestamp || 0,
-    })),
-  ].sort((a, b) => b.timestamp - a.timestamp) : [];
+  const recent = active
+    ? [
+        ...state.boardLog,
+        ...state.history.map((item) => ({
+          text: `${playerName(item.from)} → ${playerName(item.to)} · ${formatMoney(item.amount)}${item.description ? ` · ${item.description}` : ""}`,
+          time: item.time,
+          timestamp: item.timestamp || 0,
+        })),
+      ].sort((a, b) => b.timestamp - a.timestamp)
+    : [];
   lastActivity.textContent = recent.length ? recent[0].time : "—";
   activityList.replaceChildren();
 
@@ -429,13 +715,16 @@ function renderBankSelects() {
   receiverSelect.replaceChildren(new Option("Banque", BANK_ID));
   const sessionPlayer = state.gameId ? getMultiplayerSession(state.gameId)?.playerId : null;
   state.players.forEach((player) => {
-    if (!state.gameId || (sessionPlayer && player.id === sessionPlayer)) payerSelect.add(new Option(player.name, player.id));
+    if (!state.gameId || (sessionPlayer && player.id === sessionPlayer))
+      payerSelect.add(new Option(player.name, player.id));
     receiverSelect.add(new Option(player.name, player.id));
   });
   payerSelect.value = [...payerSelect.options].some((option) => option.value === selectedPayer)
     ? selectedPayer
     : payerSelect.options[0]?.value || "";
-  receiverSelect.value = state.players.some((player) => player.id === selectedReceiver) ? selectedReceiver : state.players[0].id;
+  receiverSelect.value = state.players.some((player) => player.id === selectedReceiver)
+    ? selectedReceiver
+    : state.players[0].id;
   updateTransferOptions();
 }
 
@@ -443,7 +732,8 @@ function updateTransferOptions() {
   [...receiverSelect.options].forEach((option) => {
     option.disabled = option.value !== BANK_ID && option.value === payerSelect.value;
   });
-  if (receiverSelect.value === payerSelect.value && payerSelect.value !== BANK_ID) receiverSelect.value = BANK_ID;
+  if (receiverSelect.value === payerSelect.value && payerSelect.value !== BANK_ID)
+    receiverSelect.value = BANK_ID;
 }
 
 function renderBankHistory() {
@@ -451,30 +741,34 @@ function renderBankHistory() {
   const empty = document.querySelector("#empty-history");
   const undoButton = document.querySelector("#undo-button");
   list.replaceChildren();
-  [...state.history].reverse().slice(0, 20).forEach((transaction) => {
-    const item = document.createElement("li");
-    item.className = "history-item";
-    const symbol = document.createElement("span");
-    symbol.className = `history-symbol${transaction.to === BANK_ID ? " to-bank" : ""}`;
-    symbol.textContent = transaction.from === BANK_ID ? "↗" : transaction.to === BANK_ID ? "↘" : "↔";
-    symbol.setAttribute("aria-hidden", "true");
-    const copy = document.createElement("div");
-    copy.className = "history-copy";
-    const title = document.createElement("p");
-    title.className = "history-title";
-    title.textContent = transaction.metadata && transaction.metadata.action === "account-transfer"
-      ? `Virement interne · ${playerName(transaction.metadata.playerId)}`
-      : `${playerName(transaction.from)} → ${playerName(transaction.to)}`;
-    const description = document.createElement("p");
-    description.className = "history-description";
-    description.textContent = transaction.description || transaction.time;
-    copy.append(title, description);
-    const amount = document.createElement("span");
-    amount.className = `history-amount${transaction.to === BANK_ID ? " negative" : ""}`;
-    amount.textContent = `${transaction.to === BANK_ID ? "−" : "+"}${formatMoney(transaction.amount)}`;
-    item.append(symbol, copy, amount);
-    list.append(item);
-  });
+  [...state.history]
+    .reverse()
+    .slice(0, 20)
+    .forEach((transaction) => {
+      const item = document.createElement("li");
+      item.className = "history-item";
+      const symbol = document.createElement("span");
+      symbol.className = `history-symbol${transaction.to === BANK_ID ? " to-bank" : ""}`;
+      symbol.textContent = transaction.from === BANK_ID ? "↗" : transaction.to === BANK_ID ? "↘" : "↔";
+      symbol.setAttribute("aria-hidden", "true");
+      const copy = document.createElement("div");
+      copy.className = "history-copy";
+      const title = document.createElement("p");
+      title.className = "history-title";
+      title.textContent =
+        transaction.metadata && transaction.metadata.action === "account-transfer"
+          ? `Virement interne · ${playerName(transaction.metadata.playerId)}`
+          : `${playerName(transaction.from)} → ${playerName(transaction.to)}`;
+      const description = document.createElement("p");
+      description.className = "history-description";
+      description.textContent = transaction.description || transaction.time;
+      copy.append(title, description);
+      const amount = document.createElement("span");
+      amount.className = `history-amount${transaction.to === BANK_ID ? " negative" : ""}`;
+      amount.textContent = `${transaction.to === BANK_ID ? "−" : "+"}${formatMoney(transaction.amount)}`;
+      item.append(symbol, copy, amount);
+      list.append(item);
+    });
   empty.hidden = state.history.length > 0;
   undoButton.disabled = state.history.length === 0 || Boolean(state.gameId);
 }
@@ -488,10 +782,13 @@ function renderBoard() {
 
   const activePlayer = state.players[state.activePlayer];
   document.querySelector("#active-player-name").textContent = activePlayer.name;
-  document.querySelector("#board-turn-label").textContent = `TOUR ${state.boardLog.length + state.history.length + 1}`;
+  document.querySelector("#board-turn-label").textContent =
+    `TOUR ${state.boardLog.length + state.history.length + 1}`;
   const sessionPlayer = state.gameId ? getMultiplayerSession(state.gameId)?.playerId : null;
-  document.querySelector("#roll-dice-button").disabled = isSpectatorGame(state.gameId) ||
-    Boolean(activePlayer.isBot) || state.status === "finished" ||
+  document.querySelector("#roll-dice-button").disabled =
+    isSpectatorGame(state.gameId) ||
+    Boolean(activePlayer.isBot) ||
+    state.status === "finished" ||
     (Boolean(state.gameId) && activePlayer.id !== sessionPlayer);
   renderBoardTiles();
   renderBoardPlayers();
@@ -618,14 +915,19 @@ function propertyGroupOwned(property) {
   if (!state) return false;
   const ownerId = state.owners[property.id];
   if (!ownerId) return false;
-  return PROPERTIES.filter((item) => item.group === property.group).every((item) => state.owners[item.id] === ownerId);
+  return PROPERTIES.filter((item) => item.group === property.group).every(
+    (item) => state.owners[item.id] === ownerId
+  );
 }
 
 function propertyBuildingCount() {
-  return Object.values(state.buildings || {}).reduce((total, item) => ({
-    houses: total.houses + (item.houses || 0),
-    hotels: total.hotels + (item.hotel ? 1 : 0),
-  }), { houses: 0, hotels: 0 });
+  return Object.values(state.buildings || {}).reduce(
+    (total, item) => ({
+      houses: total.houses + (item.houses || 0),
+      hotels: total.hotels + (item.hotel ? 1 : 0),
+    }),
+    { houses: 0, hotels: 0 }
+  );
 }
 
 function renderProperties() {
@@ -693,9 +995,15 @@ function renderProperties() {
       } else {
         action.dataset.propertyAction = "buy";
         action.innerHTML = `Acheter <span>${formatMoney(property.price)}</span>`;
-        if (state.gameId && activePlayer().id !== getMultiplayerSession(state.gameId)?.playerId) action.disabled = true;
+        if (state.gameId && activePlayer().id !== getMultiplayerSession(state.gameId)?.playerId)
+          action.disabled = true;
       }
-    } else if (owner.id === activePlayer().id && isStreet(property) && propertyGroupOwned(property) && !building.hotel) {
+    } else if (
+      owner.id === activePlayer().id &&
+      isStreet(property) &&
+      propertyGroupOwned(property) &&
+      !building.hotel
+    ) {
       const group = PROPERTIES.filter((item) => item.group === property.group);
       const levels = group.map((item) => {
         const current = buildings[item.id] || { houses: 0, hotel: false };
@@ -710,7 +1018,8 @@ function renderProperties() {
         action.dataset.propertyAction = "build";
         action.textContent = `Ajouter une maison · ${formatMoney(property.houseCost)}`;
       } else {
-        action.textContent = building.houses === 4 ? "Équilibrez le groupe" : "Construisez sur les autres rues";
+        action.textContent =
+          building.houses === 4 ? "Équilibrez le groupe" : "Construisez sur les autres rues";
         action.disabled = true;
       }
     } else if (owner.id === activePlayer().id && isStreet(property) && !propertyGroupOwned(property)) {
@@ -740,7 +1049,9 @@ function purchaseProperty(propertyId) {
   if (!property || state.owners[propertyId]) return;
   const installment = state.installments?.[propertyId];
   if (installment) {
-    showStatus(`Cette propriété est réservée à ${playerById(installment.playerId)?.name || "un joueur"} pendant son paiement.`);
+    showStatus(
+      `Cette propriété est réservée à ${playerById(installment.playerId)?.name || "un joueur"} pendant son paiement.`
+    );
     return;
   }
   const player = activePlayer();
@@ -765,9 +1076,17 @@ function purchaseProperty(propertyId) {
 function buildProperty(propertyId) {
   if (!state) return;
   const property = PROPERTIES.find((item) => item.id === propertyId);
-  if (!property || !isStreet(property) || state.owners[propertyId] !== activePlayer().id || !propertyGroupOwned(property)) return;
+  if (
+    !property ||
+    !isStreet(property) ||
+    state.owners[propertyId] !== activePlayer().id ||
+    !propertyGroupOwned(property)
+  )
+    return;
   const building = state.buildings[propertyId] || { houses: 0, hotel: false };
-  const previousBuilding = state.buildings[propertyId] ? { ...state.buildings[propertyId] } : { houses: 0, hotel: false };
+  const previousBuilding = state.buildings[propertyId]
+    ? { ...state.buildings[propertyId] }
+    : { houses: 0, hotel: false };
   if (building.hotel) return;
   const player = activePlayer();
   if (player.balance < property.houseCost) {
@@ -903,8 +1222,11 @@ function renderPay() {
   } else {
     const sessionPlayer = state.gameId ? getMultiplayerSession(state.gameId)?.playerId : null;
     playerSelect.disabled = Boolean(state.gameId);
-    state.players.filter((player) => !state.gameId || (sessionPlayer && player.id === sessionPlayer))
-      .forEach((player) => playerSelect.add(new Option(`${player.name} · ${formatMoney(player.balance)}`, player.id)));
+    state.players
+      .filter((player) => !state.gameId || (sessionPlayer && player.id === sessionPlayer))
+      .forEach((player) =>
+        playerSelect.add(new Option(`${player.name} · ${formatMoney(player.balance)}`, player.id))
+      );
     if (state.players.some((player) => player.id === selectedPlayer)) playerSelect.value = selectedPlayer;
     else playerSelect.value = sessionPlayer || activePlayer().id;
   }
@@ -914,11 +1236,16 @@ function renderPay() {
   payItemSelect.add(new Option("Choisir un achat fictif", ""));
   PROPERTIES.forEach((property) => {
     if (!state || (!state.owners[property.id] && !state.installments?.[property.id])) {
-      payItemSelect.add(new Option(`${property.name} · ${formatMoney(property.price)}`, `property:${property.id}`));
+      payItemSelect.add(
+        new Option(`${property.name} · ${formatMoney(property.price)}`, `property:${property.id}`)
+      );
     }
   });
-  TRAVEL_OFFERS.forEach((offer) => payItemSelect.add(new Option(`${offer.title} · ${formatMoney(offer.price)}`, `travel:${offer.id}`)));
-  if ([...payItemSelect.options].some((option) => option.value === selectedItem)) payItemSelect.value = selectedItem;
+  TRAVEL_OFFERS.forEach((offer) =>
+    payItemSelect.add(new Option(`${offer.title} · ${formatMoney(offer.price)}`, `travel:${offer.id}`))
+  );
+  if ([...payItemSelect.options].some((option) => option.value === selectedItem))
+    payItemSelect.value = selectedItem;
   updatePayTotal();
 }
 
@@ -956,7 +1283,12 @@ const ADMIN_APPS_KEY = "citadelle-admin-apps-v1";
 
 function loadAdminSettings() {
   try {
-    return { maintenance: false, notifications: true, spectator: false, ...JSON.parse(localStorage.getItem(ADMIN_SETTINGS_KEY) || "{}") };
+    return {
+      maintenance: false,
+      notifications: true,
+      spectator: false,
+      ...JSON.parse(localStorage.getItem(ADMIN_SETTINGS_KEY) || "{}"),
+    };
   } catch {
     return { maintenance: false, notifications: true, spectator: false };
   }
@@ -1001,7 +1333,8 @@ function renderAdminDashboard() {
   activityList.replaceChildren();
   if (!activity.length) {
     const item = document.createElement("li");
-    item.innerHTML = '<span class="activity-symbol">i</span><span class="activity-copy"><strong>Aucune activité</strong><span>Les opérations apparaîtront ici.</span></span>';
+    item.innerHTML =
+      '<span class="activity-symbol">i</span><span class="activity-copy"><strong>Aucune activité</strong><span>Les opérations apparaîtront ici.</span></span>';
     activityList.append(item);
   } else {
     activity.forEach((entry) => {
@@ -1109,7 +1442,11 @@ function renderAdminSettings() {
   document.querySelector("#admin-setting-maintenance").checked = settings.maintenance;
   document.querySelector("#admin-setting-notifications").checked = settings.notifications;
   document.querySelector("#admin-setting-spectator").checked = settings.spectator;
-  document.querySelector("#admin-storage-game").textContent = state ? (state.gameId ? state.gameId.slice(0, 8) : "Locale") : "Aucune";
+  document.querySelector("#admin-storage-game").textContent = state
+    ? state.gameId
+      ? state.gameId.slice(0, 8)
+      : "Locale"
+    : "Aucune";
   document.querySelector("#admin-storage-cases").textContent = String(declarationCases.length);
   document.querySelector("#admin-storage-history").textContent = `${state?.history?.length || 0} opérations`;
 }
@@ -1144,7 +1481,9 @@ function renderAdminApps() {
 
 document.querySelectorAll("[data-admin-tab]").forEach((button) => {
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-admin-tab]").forEach((tab) => tab.classList.toggle("active", tab === button));
+    document
+      .querySelectorAll("[data-admin-tab]")
+      .forEach((tab) => tab.classList.toggle("active", tab === button));
     document.querySelectorAll("[data-admin-panel]").forEach((panel) => {
       panel.hidden = panel.dataset.adminPanel !== button.dataset.adminTab;
     });
@@ -1164,7 +1503,11 @@ document.querySelector("#admin-add-player").addEventListener("click", () => {
   const name = window.prompt("Nom du nouveau joueur");
   if (!name?.trim()) return;
   const cleanName = name.trim();
-  if (state.players.some((player) => player.name.toLocaleLowerCase("fr-FR") === cleanName.toLocaleLowerCase("fr-FR"))) {
+  if (
+    state.players.some(
+      (player) => player.name.toLocaleLowerCase("fr-FR") === cleanName.toLocaleLowerCase("fr-FR")
+    )
+  ) {
     showStatus("Ce nom de joueur existe déjà.");
     return;
   }
@@ -1277,7 +1620,8 @@ function renderAdminInstances(instances) {
   document.querySelector("#admin-instance-count").textContent = String(instances.length);
   document.querySelector("#admin-instance-foot").textContent = "Instances remontées";
   document.querySelector("#admin-environment-title").textContent = "Supervision active";
-  document.querySelector("#admin-environment-detail").textContent = "Les commandes sont envoyées à l’environnement distant configuré.";
+  document.querySelector("#admin-environment-detail").textContent =
+    "Les commandes sont envoyées à l’environnement distant configuré.";
   document.querySelector("#admin-mode").textContent = "EN LIGNE";
 
   if (!instances.length) {
@@ -1306,13 +1650,14 @@ function renderAdminInstances(instances) {
     updated.textContent = formatAdminDate(instance.updatedAt);
     const actions = document.createElement("td");
     actions.className = "admin-actions";
-    const actionNames = instance.status === "running"
-      ? [["pause", "Suspendre"]]
-      : instance.status === "paused"
-        ? [["resume", "Reprendre"]]
-        : instance.status === "finished" || instance.lifecycle === "closed"
-          ? [["archive", "Archiver"]]
-          : [["close", "Clôturer"]];
+    const actionNames =
+      instance.status === "running"
+        ? [["pause", "Suspendre"]]
+        : instance.status === "paused"
+          ? [["resume", "Reprendre"]]
+          : instance.status === "finished" || instance.lifecycle === "closed"
+            ? [["archive", "Archiver"]]
+            : [["close", "Clôturer"]];
     actionNames.forEach(([action, label]) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -1383,7 +1728,8 @@ document.querySelector("#admin-logout").addEventListener("click", () => {
   document.querySelector("#admin-instance-count").textContent = "—";
   document.querySelector("#admin-instance-foot").textContent = "Accès non vérifié";
   document.querySelector("#admin-environment-title").textContent = "Accès administrateur";
-  document.querySelector("#admin-environment-detail").textContent = "Une clé autorisée est nécessaire pour superviser les instances distantes.";
+  document.querySelector("#admin-environment-detail").textContent =
+    "Une clé autorisée est nécessaire pour superviser les instances distantes.";
   document.querySelector("#admin-mode").textContent = "SÉCURISÉ";
   setAdminMessage("");
 });
@@ -1407,7 +1753,9 @@ document.querySelector("#add-setup-player").addEventListener("click", () => make
 
 setupForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const names = [...setupPlayers.querySelectorAll("input")].map((input) => input.value.trim()).filter(Boolean);
+  const names = [...setupPlayers.querySelectorAll("input")]
+    .map((input) => input.value.trim())
+    .filter(Boolean);
   const uniqueNames = new Set(names.map((name) => name.toLocaleLowerCase("fr-FR")));
   const startingBalance = Number(startingBalanceInput.value);
   if (names.length < 2 || names.length > MAX_PLAYERS) {
@@ -1437,7 +1785,9 @@ setupForm.addEventListener("submit", (event) => {
     tradeOffers: [],
     boardLog: [],
   };
-  state.players.forEach((player) => { state.positions[player.id] = 0; });
+  state.players.forEach((player) => {
+    state.positions[player.id] = 0;
+  });
   saveGame();
   clearStatus();
   navigateTo("board");
@@ -1506,14 +1856,22 @@ document.querySelector("#undo-button").addEventListener("click", () => {
     const offer = state.tradeOffers.find((item) => item.id === metadata.offerId);
     if (offer) {
       offer.status = "En attente";
-      offer.history.push({ status: offer.status, date: new Date().toLocaleString("fr-FR"), note: "Échange annulé" });
+      offer.history.push({
+        status: offer.status,
+        date: new Date().toLocaleString("fr-FR"),
+        note: "Échange annulé",
+      });
     }
     const counter = metadata.counterTo
       ? state.tradeOffers.find((item) => item.id === metadata.counterTo)
       : null;
     if (counter) {
       counter.status = "Contre-offre reçue";
-      counter.history.push({ status: counter.status, date: new Date().toLocaleString("fr-FR"), note: "Échange annulé" });
+      counter.history.push({
+        status: counter.status,
+        date: new Date().toLocaleString("fr-FR"),
+        note: "Échange annulé",
+      });
     }
   } else if (metadata.action === "property-mortgage") {
     delete state.mortgages[metadata.propertyId];
@@ -1656,18 +2014,24 @@ if (!window.location.hash) window.location.hash = currentView;
 renderAll();
 
 if (state?.gameId) {
-  eventsBus.attachGame(state, (updatedState) => {
-    state = updatedState;
-    renderAll();
-  }).then((response) => {
-    hubChatMessages = response?.room?.chat || [];
-    renderHubChat(hubChatMessages);
-  }).catch((error) => showStatus(`Connexion à la partie impossible : ${error.message}`));
-} else if (!state) eventsBus.restoreLastGame((updatedState) => {
-  if (!updatedState) return;
-  state = updatedState;
-  renderAll();
-}).catch((error) => showStatus(`Reprise de la partie impossible : ${error.message}`));
+  eventsBus
+    .attachGame(state, (updatedState) => {
+      state = updatedState;
+      renderAll();
+    })
+    .then((response) => {
+      hubChatMessages = response?.room?.chat || [];
+      renderHubChat(hubChatMessages);
+    })
+    .catch((error) => showStatus(`Connexion à la partie impossible : ${error.message}`));
+} else if (!state)
+  eventsBus
+    .restoreLastGame((updatedState) => {
+      if (!updatedState) return;
+      state = updatedState;
+      renderAll();
+    })
+    .catch((error) => showStatus(`Reprise de la partie impossible : ${error.message}`));
 eventsBus.on("game:chat", (response) => {
   if (response.gameId === state?.gameId && response.message) {
     hubChatMessages.push(response.message);
@@ -1675,4 +2039,6 @@ eventsBus.on("game:chat", (response) => {
     appendHubChatMessage(response.message);
   }
 });
-eventsBus.on("state-conflict", () => showStatus("Une modification concurrente a été reçue; l'état du serveur a été rechargé."));
+eventsBus.on("state-conflict", () =>
+  showStatus("Une modification concurrente a été reçue; l'état du serveur a été rechargé.")
+);

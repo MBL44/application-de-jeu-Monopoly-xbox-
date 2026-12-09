@@ -22,8 +22,7 @@
     return rect.width > 0 && rect.height > 0 && element.getClientRects().length > 0;
   };
 
-  const focusables = () =>
-    Array.from(document.querySelectorAll(FOCUSABLE_SELECTOR)).filter(isVisible);
+  const focusables = () => Array.from(document.querySelectorAll(FOCUSABLE_SELECTOR)).filter(isVisible);
 
   const current = () => {
     const active = document.activeElement;

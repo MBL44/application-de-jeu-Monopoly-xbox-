@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="Déposez et suivez des déclarations fictives liées à une partie CITADELLE.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta
+      name="description"
+      content="Déposez et suivez des déclarations fictives liées à une partie CITADELLE."
+    />
     <title>Déclaration de propriété — CITADELLE</title>
-    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
-    <link rel="manifest" href="../../manifest.webmanifest">
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../shared/standalone.css">
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../shared/standalone.css" />
     <script src="../shared/config.js"></script>
     <script type="module" src="app.js"></script>
     <script src="../shared/gamepad.js"></script>
@@ -19,71 +22,171 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="../../index.html" data-citadelle-url="hub"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CITADELLE <span>DÉCLARATION</span></span></a>
+        <a class="brand" href="../../index.html" data-citadelle-url="hub"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CITADELLE <span>DÉCLARATION</span></span></a
+        >
         <nav class="app-nav" aria-label="Applications">
-          <a href="../../index.html#hub" data-citadelle-url="hub">Hub</a><a href="../banque/index.html" data-citadelle-url="banque">Banque</a><a href="../voyages/index.html" data-citadelle-url="voyages">Voyages</a><a href="../pay/index.html" data-citadelle-url="pay">Pay</a>
+          <a href="../../index.html#hub" data-citadelle-url="hub">Hub</a
+          ><a href="../banque/index.html" data-citadelle-url="banque">Banque</a
+          ><a href="../voyages/index.html" data-citadelle-url="voyages">Voyages</a
+          ><a href="../pay/index.html" data-citadelle-url="pay">Pay</a>
         </nav>
         <div class="demo-pill"><span class="status-dot" aria-hidden="true"></span> Démonstration</div>
       </header>
       <main class="standalone-content">
-        <section class="standalone-heading"><div><p class="eyebrow">RÉGULATION DU JEU</p><h1>Une partie <span>équitable.</span></h1><p>Déposez un signalement fictif et retrouvez les dossiers enregistrés sur cet appareil.</p></div><span class="module-stamp">CITADELLE · DÉCLARATION</span></section>
-        <div class="demo-banner standalone-banner"><span class="banner-icon" aria-hidden="true">i</span><span>Simulation locale : aucune autorité réelle ne reçoit ces dossiers. Les pièces jointes ne quittent pas votre appareil.</span></div>
-        <section class="declaration-dashboard" aria-label="Tableau de bord des déclarations">
-          <article class="panel declaration-metric"><span>Total des dossiers</span><strong id="case-total">0</strong></article>
-          <article class="panel declaration-metric"><span>En cours de traitement</span><strong id="case-in-progress">0</strong></article>
-          <article class="panel declaration-metric"><span>À compléter</span><strong id="case-to-complete">0</strong></article>
-          <article class="panel declaration-metric"><span>Traitement terminé</span><strong id="case-completed">0</strong></article>
+        <section class="standalone-heading">
+          <div>
+            <p class="eyebrow">RÉGULATION DU JEU</p>
+            <h1>Une partie <span>équitable.</span></h1>
+            <p>Déposez un signalement fictif et retrouvez les dossiers enregistrés sur cet appareil.</p>
+          </div>
+          <span class="module-stamp">CITADELLE · DÉCLARATION</span>
         </section>
-        <div id="attention-banner" class="demo-banner declaration-attention" hidden><span class="banner-icon" aria-hidden="true">!</span><span id="attention-message"></span></div>
+        <div class="demo-banner standalone-banner">
+          <span class="banner-icon" aria-hidden="true">i</span
+          ><span
+            >Simulation locale : aucune autorité réelle ne reçoit ces dossiers. Les pièces jointes ne quittent
+            pas votre appareil.</span
+          >
+        </div>
+        <section class="declaration-dashboard" aria-label="Tableau de bord des déclarations">
+          <article class="panel declaration-metric">
+            <span>Total des dossiers</span><strong id="case-total">0</strong>
+          </article>
+          <article class="panel declaration-metric">
+            <span>En cours de traitement</span><strong id="case-in-progress">0</strong>
+          </article>
+          <article class="panel declaration-metric">
+            <span>À compléter</span><strong id="case-to-complete">0</strong>
+          </article>
+          <article class="panel declaration-metric">
+            <span>Traitement terminé</span><strong id="case-completed">0</strong>
+          </article>
+        </section>
+        <div id="attention-banner" class="demo-banner declaration-attention" hidden>
+          <span class="banner-icon" aria-hidden="true">!</span><span id="attention-message"></span>
+        </div>
         <div class="standalone-grid">
           <section class="panel standalone-panel">
-            <div class="panel-heading"><div><p class="eyebrow">NOUVEAU DOSSIER</p><h2 id="form-heading">Déclarer une situation</h2></div><span id="draft-indicator" class="status-chip" hidden>Brouillon repris</span></div>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">NOUVEAU DOSSIER</p>
+                <h2 id="form-heading">Déclarer une situation</h2>
+              </div>
+              <span id="draft-indicator" class="status-chip" hidden>Brouillon repris</span>
+            </div>
             <ol class="step-indicators" aria-label="Étapes du formulaire">
-              <li data-step-indicator="0">Déclarant</li><li data-step-indicator="1">Marché</li><li data-step-indicator="2">Faits</li><li data-step-indicator="3">Pièces</li><li data-step-indicator="4">Validation</li>
+              <li data-step-indicator="0">Déclarant</li>
+              <li data-step-indicator="1">Marché</li>
+              <li data-step-indicator="2">Faits</li>
+              <li data-step-indicator="3">Pièces</li>
+              <li data-step-indicator="4">Validation</li>
             </ol>
             <form id="declaration-form" class="standalone-form">
               <section class="declaration-step" data-step="0">
                 <p class="declaration-step-title">Étape 1 sur 5 · Coordonnées du déclarant</p>
-                <label class="field-label" for="declarant">Joueur déclarant</label><select id="declarant" required></select>
-                <label class="field-label" for="contact-alias">Coordonnée de jeu (facultative)</label><input id="contact-alias" type="text" maxlength="60" placeholder="Pseudo ou moyen de contact fictif">
+                <label class="field-label" for="declarant">Joueur déclarant</label
+                ><select id="declarant" required></select>
+                <label class="field-label" for="contact-alias">Coordonnée de jeu (facultative)</label
+                ><input
+                  id="contact-alias"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Pseudo ou moyen de contact fictif"
+                />
               </section>
               <section class="declaration-step" data-step="1" hidden>
                 <p class="declaration-step-title">Étape 2 sur 5 · Marché concerné</p>
                 <label class="field-label" for="market">Groupe du plateau</label>
-                <select id="market" required><option value="">Choisir un groupe</option><option>Groupe marron</option><option>Groupe bleu clair</option><option>Groupe rose</option><option>Groupe orange</option><option>Groupe rouge</option><option>Groupe jaune</option><option>Groupe vert</option><option>Groupe bleu foncé</option><option>Ports</option><option>Compagnies</option></select>
-                <label class="field-label" for="player">Joueur mis en cause</label><select id="player" required></select>
-                <p class="form-help">Un seul signalement par joueur visé peut être déposé par tour de plateau.</p>
+                <select id="market" required>
+                  <option value="">Choisir un groupe</option>
+                  <option>Groupe marron</option>
+                  <option>Groupe bleu clair</option>
+                  <option>Groupe rose</option>
+                  <option>Groupe orange</option>
+                  <option>Groupe rouge</option>
+                  <option>Groupe jaune</option>
+                  <option>Groupe vert</option>
+                  <option>Groupe bleu foncé</option>
+                  <option>Ports</option>
+                  <option>Compagnies</option>
+                </select>
+                <label class="field-label" for="player">Joueur mis en cause</label
+                ><select id="player" required></select>
+                <p class="form-help">
+                  Un seul signalement par joueur visé peut être déposé par tour de plateau.
+                </p>
               </section>
               <section class="declaration-step" data-step="2" hidden>
                 <p class="declaration-step-title">Étape 3 sur 5 · Description des faits</p>
-                <label class="field-label" for="details">Éléments observés</label><textarea id="details" maxlength="500" rows="6" placeholder="Décrivez les faits liés à la partie et au groupe concerné…" required></textarea>
-                <p class="form-help">Restez factuel. Une déclaration rejetée entraîne des frais de dossier fictifs de 100 M.</p>
+                <label class="field-label" for="details">Éléments observés</label
+                ><textarea
+                  id="details"
+                  maxlength="500"
+                  rows="6"
+                  placeholder="Décrivez les faits liés à la partie et au groupe concerné…"
+                  required
+                ></textarea>
+                <p class="form-help">
+                  Restez factuel. Une déclaration rejetée entraîne des frais de dossier fictifs de 100 M.
+                </p>
               </section>
               <section class="declaration-step" data-step="3" hidden>
                 <p class="declaration-step-title">Étape 4 sur 5 · Pièces justificatives</p>
-                <label class="field-label" for="evidence">Ajouter des pièces (facultatif, 5 fichiers maximum)</label><input id="evidence" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.txt">
+                <label class="field-label" for="evidence"
+                  >Ajouter des pièces (facultatif, 5 fichiers maximum)</label
+                ><input id="evidence" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.txt" />
                 <ul id="evidence-list" class="evidence-list"></ul>
-                <p class="form-help">Seuls les noms et types de fichiers sont conservés dans le brouillon. Le contenu n'est pas transmis ni sauvegardé.</p>
+                <p class="form-help">
+                  Seuls les noms et types de fichiers sont conservés dans le brouillon. Le contenu n'est pas
+                  transmis ni sauvegardé.
+                </p>
               </section>
               <section class="declaration-step" data-step="4" hidden>
                 <p class="declaration-step-title">Étape 5 sur 5 · Vérification</p>
                 <dl id="review-summary" class="review-summary"></dl>
-                <p class="form-help">À la validation, un numéro de référence est attribué au dossier. Son statut reste une simulation locale.</p>
+                <p class="form-help">
+                  À la validation, un numéro de référence est attribué au dossier. Son statut reste une
+                  simulation locale.
+                </p>
               </section>
               <div class="declaration-form-actions">
                 <button id="previous-step" class="quiet-button" type="button" hidden>← Précédent</button>
                 <button id="save-draft" class="quiet-button" type="button">Enregistrer le brouillon</button>
-                <button id="discard-draft" class="quiet-button" type="button" hidden>Supprimer le brouillon</button>
-                <button id="next-step" class="primary-button" type="button">Continuer <span aria-hidden="true">→</span></button>
-                <button id="submit-declaration" class="primary-button" type="submit" hidden>Déposer la déclaration <span aria-hidden="true">→</span></button>
+                <button id="discard-draft" class="quiet-button" type="button" hidden>
+                  Supprimer le brouillon
+                </button>
+                <button id="next-step" class="primary-button" type="button">
+                  Continuer <span aria-hidden="true">→</span>
+                </button>
+                <button id="submit-declaration" class="primary-button" type="submit" hidden>
+                  Déposer la déclaration <span aria-hidden="true">→</span>
+                </button>
               </div>
             </form>
           </section>
-          <section class="panel standalone-panel"><div class="panel-heading"><div><p class="eyebrow">SUIVI DE LA PARTIE</p><h2>Mes déclarations</h2></div><button id="resume-draft" class="quiet-button" type="button" hidden>Reprendre le brouillon</button></div><ol id="cases-list" class="standalone-list"></ol><p id="empty-cases" class="standalone-empty">Créez une partie dans CITADELLE Banque; vos déclarations apparaîtront ici.</p></section>
+          <section class="panel standalone-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">SUIVI DE LA PARTIE</p>
+                <h2>Mes déclarations</h2>
+              </div>
+              <button id="resume-draft" class="quiet-button" type="button" hidden>
+                Reprendre le brouillon
+              </button>
+            </div>
+            <ol id="cases-list" class="standalone-list"></ol>
+            <p id="empty-cases" class="standalone-empty">
+              Créez une partie dans CITADELLE Banque; vos déclarations apparaîtront ici.
+            </p>
+          </section>
         </div>
         <p id="message" class="standalone-message" role="status" aria-live="polite"></p>
       </main>
-      <footer class="footer"><span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Déclaration · Dossiers locaux</span></footer>
+      <footer class="footer">
+        <span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Déclaration · Dossiers locaux</span>
+      </footer>
     </div>
   </body>
 </html>

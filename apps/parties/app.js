@@ -50,7 +50,15 @@ function playerName() {
 }
 
 function statusLabel(status) {
-  return status === "waiting" ? "En attente" : status === "running" ? "En cours" : status === "paused" ? "Suspendue" : status === "archived" ? "Archivée" : "Terminée";
+  return status === "waiting"
+    ? "En attente"
+    : status === "running"
+      ? "En cours"
+      : status === "paused"
+        ? "Suspendue"
+        : status === "archived"
+          ? "Archivée"
+          : "Terminée";
 }
 
 function modeLabel(mode) {
@@ -84,8 +92,10 @@ function renderRoom(room) {
   currentRoom = room;
   lobby.hidden = true;
   roomPanel.hidden = false;
-  document.querySelector("#room-eyebrow").textContent = room.visibility === "public" ? "SALON PUBLIC" : "SALON PRIVÉ";
-  document.querySelector("#room-title").textContent = `Partie ${statusLabel(room.status).toLocaleLowerCase("fr-FR")}`;
+  document.querySelector("#room-eyebrow").textContent =
+    room.visibility === "public" ? "SALON PUBLIC" : "SALON PRIVÉ";
+  document.querySelector("#room-title").textContent =
+    `Partie ${statusLabel(room.status).toLocaleLowerCase("fr-FR")}`;
   document.querySelector("#room-description").textContent =
     `${modeLabel(room.settings.mode)} · ${new Intl.NumberFormat("fr-FR").format(room.settings.startingBalance)} M au départ · ${room.settings.turnDurationSeconds ? `${room.settings.turnDurationSeconds} s par tour` : "sans minuterie"} · Instance ${room.gameId.slice(0, 8)}`;
   document.querySelector("#invite-code").textContent = room.code || "—";
@@ -101,7 +111,11 @@ function renderRoom(room) {
     const name = document.createElement("strong");
     name.textContent = player.name + (player.id === room.hostPlayerId ? " · Hôte" : "");
     const subline = document.createElement("p");
-    subline.textContent = player.abandoned ? "A quitté la partie" : player.connected ? "Connecté" : "Reconnexion en attente";
+    subline.textContent = player.abandoned
+      ? "A quitté la partie"
+      : player.connected
+        ? "Connecté"
+        : "Reconnexion en attente";
     details.append(name, subline);
     const status = document.createElement("span");
     status.className = "status-chip";
@@ -121,9 +135,12 @@ function renderRoom(room) {
   document.querySelector("#room-settings-form").hidden = !isHost || !waiting;
   document.querySelector("#start-game").hidden = !isHost || !waiting;
   document.querySelector("#start-game").disabled =
-    room.players.filter((player) => player.role === "player" && !player.abandoned).length + room.settings.aiPlayers < 2;
+    room.players.filter((player) => player.role === "player" && !player.abandoned).length +
+      room.settings.aiPlayers <
+    2;
   document.querySelector("#open-game").hidden = waiting || !room.state;
-  document.querySelector("#open-game").textContent = room.status === "finished" ? "Voir les résultats" : "Ouvrir le plateau →";
+  document.querySelector("#open-game").textContent =
+    room.status === "finished" ? "Voir les résultats" : "Ouvrir le plateau →";
   document.querySelector("#leave-room").hidden = currentRole === "spectator";
   document.querySelector("#leave-room").textContent = waiting ? "Quitter le salon" : "Abandonner la partie";
   document.querySelector("#copy-code").hidden = currentRole === "spectator";
@@ -368,7 +385,8 @@ document.querySelector("#start-game").addEventListener("click", async () => {
 document.querySelector("#open-game").addEventListener("click", scheduleOpenGame);
 document.querySelector("#leave-room").addEventListener("click", async () => {
   const abandon = currentRoom?.status === "running";
-  if (abandon && !window.confirm("Quitter maintenant remettra votre patrimoine à la banque. Continuer ?")) return;
+  if (abandon && !window.confirm("Quitter maintenant remettra votre patrimoine à la banque. Continuer ?"))
+    return;
   try {
     await eventsBus.request("room:leave", { gameId: currentRoom.gameId });
     clearMultiplayerSession(currentRoom.gameId);
@@ -429,7 +447,9 @@ eventsBus.on("game:finished", (response) => {
     renderRoom(currentRoom);
   }
 });
-eventsBus.on("state-conflict", () => showMessage("Une modification concurrente a été reçue; l'état du serveur a été rechargé."));
+eventsBus.on("state-conflict", () =>
+  showMessage("Une modification concurrente a été reçue; l'état du serveur a été rechargé.")
+);
 eventsBus.on("notification", (notification) => showMessage(notification.message, true));
 
 playerNameInput.value = profile.name;
@@ -440,28 +460,34 @@ if (activeGameId) {
   currentRoom = { gameId: activeGameId, status: localGame?.status || "running" };
   currentRole = spectator ? "spectator" : "player";
   currentPlayerId = getMultiplayerSession(activeGameId)?.playerId || null;
-  eventsBus.attachGame({ gameId: activeGameId }, (state) => {
-    if (currentRoom) {
-      currentRoom.state = state;
-      if (state.status === "running") scheduleOpenGame();
-    }
-  }).then((response) => {
-    if (response?.room) {
-      currentRoomIdFromResponse(response);
-    }
-  }).catch((error) => showMessage(error.message));
+  eventsBus
+    .attachGame({ gameId: activeGameId }, (state) => {
+      if (currentRoom) {
+        currentRoom.state = state;
+        if (state.status === "running") scheduleOpenGame();
+      }
+    })
+    .then((response) => {
+      if (response?.room) {
+        currentRoomIdFromResponse(response);
+      }
+    })
+    .catch((error) => showMessage(error.message));
 } else if (eventsBus.serverless) {
-  eventsBus.restoreLastGame((state) => {
-    if (state.status === "running") scheduleOpenGame();
-  }).then((response) => {
-    if (response?.room) {
-      currentRoom = response.room;
-      currentPlayerId = response.playerId;
-      currentRole = response.role || "player";
-      renderRoom(currentRoom);
-      startRoomPolling();
-    }
-  }).catch((error) => showMessage(error.message));
+  eventsBus
+    .restoreLastGame((state) => {
+      if (state.status === "running") scheduleOpenGame();
+    })
+    .then((response) => {
+      if (response?.room) {
+        currentRoom = response.room;
+        currentPlayerId = response.playerId;
+        currentRole = response.role || "player";
+        renderRoom(currentRoom);
+        startRoomPolling();
+      }
+    })
+    .catch((error) => showMessage(error.message));
 }
 
 function currentRoomIdFromResponse(response) {
@@ -474,6 +500,10 @@ function currentRoomIdFromResponse(response) {
   startRoomPolling();
 }
 
-eventsBus.connect().then(() => eventsBus.request("lobby:list")).then((response) => {
-  renderPublicRooms(response.rooms);
-}).catch((error) => showMessage(error.message));
+eventsBus
+  .connect()
+  .then(() => eventsBus.request("lobby:list"))
+  .then((response) => {
+    renderPublicRooms(response.rooms);
+  })
+  .catch((error) => showMessage(error.message));

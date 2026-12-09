@@ -21,7 +21,12 @@ test("cleanSettings applique les valeurs par défaut", () => {
 });
 
 test("cleanSettings borne les valeurs hors limites", () => {
-  const settings = cleanSettings({ maxPlayers: 99, startingBalance: -5, turnDurationSeconds: 5, aiPlayers: 9 });
+  const settings = cleanSettings({
+    maxPlayers: 99,
+    startingBalance: -5,
+    turnDurationSeconds: 5,
+    aiPlayers: 9,
+  });
   assert.equal(settings.maxPlayers, 6);
   assert.equal(settings.startingBalance, 0);
   assert.equal(settings.turnDurationSeconds, 30);
@@ -65,10 +70,7 @@ test("makeGameState initialise les joueurs humains avec le solde de départ", ()
   assert.equal(state.gameId, "game-1");
   assert.equal(state.status, "running");
   assert.equal(state.players.length, 3);
-  assert.deepEqual(
-    state.players.map((player) => player.name).sort(),
-    ["Alice", "Banque IA 1", "Bob"],
-  );
+  assert.deepEqual(state.players.map((player) => player.name).sort(), ["Alice", "Banque IA 1", "Bob"]);
   assert.ok(state.players.every((player) => player.balance === 1500));
   assert.ok(state.players.every((player) => player.savingsBalance === 0));
   assert.ok(state.players.filter((player) => !player.isBot).every((player) => !player.isAbandoned));
