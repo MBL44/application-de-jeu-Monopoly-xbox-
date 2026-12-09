@@ -15,6 +15,8 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm test
       - run: node scripts/prepare-netlify-apps.js
       - run: node scripts/check-pwa.js
       - run: npm run build
