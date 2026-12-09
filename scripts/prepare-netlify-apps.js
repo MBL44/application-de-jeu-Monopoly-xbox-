@@ -28,36 +28,18 @@ function main() {
   fs.mkdirSync(publicDirectory, { recursive: true });
 
   for (const app of applications) {
-    copyDirectory(
-      path.join(repositoryRoot, "apps", app),
-      path.join(appsDirectory, app),
-    );
+    copyDirectory(path.join(repositoryRoot, "apps", app), path.join(appsDirectory, app));
   }
 
-  copyDirectory(
-    path.join(repositoryRoot, "apps", "shared"),
-    path.join(appsDirectory, "shared"),
-  );
-  fs.copyFileSync(
-    path.join(repositoryRoot, "styles.css"),
-    path.join(publicDirectory, "styles.css"),
-  );
-  fs.copyFileSync(
-    path.join(repositoryRoot, "index.html"),
-    path.join(publicDirectory, "index.html"),
-  );
+  copyDirectory(path.join(repositoryRoot, "apps", "shared"), path.join(appsDirectory, "shared"));
+  fs.copyFileSync(path.join(repositoryRoot, "styles.css"), path.join(publicDirectory, "styles.css"));
+  fs.copyFileSync(path.join(repositoryRoot, "index.html"), path.join(publicDirectory, "index.html"));
   fs.copyFileSync(
     path.join(repositoryRoot, "manifest.webmanifest"),
-    path.join(publicDirectory, "manifest.webmanifest"),
+    path.join(publicDirectory, "manifest.webmanifest")
   );
-  fs.copyFileSync(
-    path.join(repositoryRoot, "sw.js"),
-    path.join(publicDirectory, "sw.js"),
-  );
-  copyDirectory(
-    path.join(repositoryRoot, "assets"),
-    path.join(publicDirectory, "assets"),
-  );
+  fs.copyFileSync(path.join(repositoryRoot, "sw.js"), path.join(publicDirectory, "sw.js"));
+  copyDirectory(path.join(repositoryRoot, "assets"), path.join(publicDirectory, "assets"));
   fs.writeFileSync(
     path.join(appsDirectory, "shared", "config.js"),
     `window.CITADELLE_URLS = ${JSON.stringify({
@@ -68,7 +50,7 @@ function main() {
       pay: "/apps/pay/index.html",
       parties: "/apps/parties/index.html",
     })};\n`,
-    "utf8",
+    "utf8"
   );
 }
 

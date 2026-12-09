@@ -72,7 +72,8 @@ function renderProperties() {
       : `${property.name} · ${money(property.price)}`;
     propertySelect.add(new Option(label, property.id));
   });
-  if ([...propertySelect.options].some((option) => option.value === selected)) propertySelect.value = selected;
+  if ([...propertySelect.options].some((option) => option.value === selected))
+    propertySelect.value = selected;
 }
 
 function configurePaymentMode() {
@@ -83,7 +84,10 @@ function configurePaymentMode() {
   }
   const hasBothModes = modeSelect.options.length === 2;
   if (!hasBothModes) {
-    modeSelect.replaceChildren(new Option("Comptant", "full"), new Option("Paiement échelonné", "installments"));
+    modeSelect.replaceChildren(
+      new Option("Comptant", "full"),
+      new Option("Paiement échelonné", "installments")
+    );
     modeSelect.value = "full";
   }
 }
@@ -95,15 +99,13 @@ function currentPayment() {
   const plan = game.installments[property.id];
   if (plan && plan.playerId !== player.id) return null;
   const mode = plan ? "installments" : modeSelect.value;
-  const schedule = plan ? plan.schedule : mode === "installments"
-    ? scheduleFor(property.price, Number(countSelect.value))
-    : [property.price];
-  const paid = plan ? plan.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
-  const due = plan
-    ? schedule[plan.payments.length]
+  const schedule = plan
+    ? plan.schedule
     : mode === "installments"
-      ? schedule[0]
-      : property.price;
+      ? scheduleFor(property.price, Number(countSelect.value))
+      : [property.price];
+  const paid = plan ? plan.payments.reduce((sum, payment) => sum + payment.amount, 0) : 0;
+  const due = plan ? schedule[plan.payments.length] : mode === "installments" ? schedule[0] : property.price;
   return {
     property,
     player,
@@ -134,7 +136,9 @@ function renderSummary() {
   document.querySelector("#confirm-payment").disabled = !payment || payment.due > payment.player.balance;
   const note = document.querySelector("#payment-note");
   if (!payment) {
-    note.textContent = game ? "Sélectionnez un titre libre ou un échéancier à poursuivre." : "Créez d'abord une partie dans CITADELLE Banque.";
+    note.textContent = game
+      ? "Sélectionnez un titre libre ou un échéancier à poursuivre."
+      : "Créez d'abord une partie dans CITADELLE Banque.";
   } else if (activePlan) {
     note.textContent = `Échéance ${activePlan.payments.length + 1} sur ${activePlan.schedule.length}. La propriété est réservée à ${payment.player.name}.`;
   } else if (installmentMode) {
@@ -148,9 +152,7 @@ function renderInstallments() {
   const list = document.querySelector("#installment-list");
   list.replaceChildren();
   const player = selectedPlayer();
-  const plans = game
-    ? Object.values(game.installments).filter((plan) => plan.playerId === player?.id)
-    : [];
+  const plans = game ? Object.values(game.installments).filter((plan) => plan.playerId === player?.id) : [];
   plans.forEach((plan) => {
     const row = document.createElement("li");
     row.className = "standalone-row";
@@ -176,7 +178,10 @@ function renderPayments() {
   const list = document.querySelector("#payment-history");
   list.replaceChildren();
   const payments = game
-    ? [...game.history].reverse().filter((transaction) => transaction.metadata?.paymentSource === "citadelle-pay").slice(0, 10)
+    ? [...game.history]
+        .reverse()
+        .filter((transaction) => transaction.metadata?.paymentSource === "citadelle-pay")
+        .slice(0, 10)
     : [];
   payments.forEach((transaction) => {
     const row = document.createElement("li");
@@ -230,7 +235,9 @@ function payForProperty(event) {
         payment.property.price,
         `CITADELLE Pay · ${payment.property.name}`,
         { action: "property-purchase", propertyId: payment.property.id, paymentSource: "citadelle-pay" },
-        (updatedGame) => { updatedGame.owners[payment.property.id] = payment.player.id; },
+        (updatedGame) => {
+          updatedGame.owners[payment.property.id] = payment.player.id;
+        }
       );
       showMessage(`Paiement confirmé. ${payment.property.name} appartient à ${payment.player.name}.`, true);
       render();
@@ -242,16 +249,18 @@ function payForProperty(event) {
 
   const previousPlan = payment.plan ? clone(payment.plan) : null;
   const previousOwner = game.owners[payment.property.id] || null;
-  const nextPlan = payment.plan ? clone(payment.plan) : {
-    id: crypto.randomUUID(),
-    propertyId: payment.property.id,
-    propertyName: payment.property.name,
-    playerId: payment.player.id,
-    total: payment.property.price,
-    schedule: payment.schedule,
-    payments: [],
-    createdAt: date,
-  };
+  const nextPlan = payment.plan
+    ? clone(payment.plan)
+    : {
+        id: crypto.randomUUID(),
+        propertyId: payment.property.id,
+        propertyName: payment.property.name,
+        playerId: payment.player.id,
+        total: payment.property.price,
+        schedule: payment.schedule,
+        payments: [],
+        createdAt: date,
+      };
   const installmentNumber = nextPlan.payments.length + 1;
   nextPlan.payments.push({ amount: payment.due, paidAt: date });
   nextPlan.updatedAt = date;
@@ -277,13 +286,13 @@ function payForProperty(event) {
         } else {
           updatedGame.installments[payment.property.id] = nextPlan;
         }
-      },
+      }
     );
     showMessage(
       completed
         ? `Dernière échéance réglée. ${payment.property.name} appartient maintenant à ${payment.player.name}.`
         : `Échéance ${installmentNumber} réglée. ${money(nextPlan.total - nextPlan.payments.reduce((sum, part) => sum + part.amount, 0))} restent à payer.`,
-      true,
+      true
     );
     render();
   } catch (error) {

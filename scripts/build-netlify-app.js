@@ -69,9 +69,7 @@ function main() {
     pay: "NEXT_PUBLIC_PAY_URL",
     parties: "NEXT_PUBLIC_PARTIES_URL",
   };
-  const urls = Object.fromEntries(
-    Object.entries(urlKeys).map(([name, key]) => [name, getPublicUrl(key)]),
-  );
+  const urls = Object.fromEntries(Object.entries(urlKeys).map(([name, key]) => [name, getPublicUrl(key)]));
 
   let partiesApiUrl = "";
   if (appName === "parties") {
@@ -86,22 +84,15 @@ function main() {
 
   fs.rmSync(publishDirectory, { recursive: true, force: true });
   copyDirectory(appSource, publishDirectory, new Set(["README.md", "netlify.toml", "package.json"]));
-  copyDirectory(
-    path.join(repositoryRoot, "apps", "shared"),
-    path.join(publishDirectory, "shared"),
-  );
+  copyDirectory(path.join(repositoryRoot, "apps", "shared"), path.join(publishDirectory, "shared"));
   fs.copyFileSync(path.join(repositoryRoot, "styles.css"), path.join(publishDirectory, "styles.css"));
-  fs.writeFileSync(
-    path.join(publishDirectory, "shared", "config.js"),
-    createUrlConfig(urls),
-    "utf8",
-  );
+  fs.writeFileSync(path.join(publishDirectory, "shared", "config.js"), createUrlConfig(urls), "utf8");
 
   if (appName === "parties") {
     fs.writeFileSync(
       path.join(publishDirectory, "_redirects"),
       `/api/* ${partiesApiUrl}/api/:splat 200\n`,
-      "utf8",
+      "utf8"
     );
   }
 

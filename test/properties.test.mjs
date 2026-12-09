@@ -14,7 +14,7 @@ test("les cases restent dans le plateau de 40 cases", () => {
   for (const property of PROPERTIES) {
     assert.ok(
       Number.isInteger(property.tile) && property.tile >= 0 && property.tile < 40,
-      `Case hors plateau : ${property.id} (${property.tile})`,
+      `Case hors plateau : ${property.id} (${property.tile})`
     );
   }
 });
@@ -29,8 +29,10 @@ test("les terrains ont six loyers et un coût de construction", () => {
 
 test("les ports ont quatre loyers et les compagnies deux", () => {
   for (const property of PROPERTIES) {
-    if (property.type === "station") assert.equal(property.rents.length, 4, `Loyers invalides : ${property.id}`);
-    if (property.type === "utility") assert.equal(property.rents.length, 2, `Loyers invalides : ${property.id}`);
+    if (property.type === "station")
+      assert.equal(property.rents.length, 4, `Loyers invalides : ${property.id}`);
+    if (property.type === "utility")
+      assert.equal(property.rents.length, 2, `Loyers invalides : ${property.id}`);
   }
   assert.equal(PROPERTIES.filter((property) => property.type === "station").length, 4);
   assert.equal(PROPERTIES.filter((property) => property.type === "utility").length, 2);

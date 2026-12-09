@@ -24,9 +24,7 @@ globalThis.CustomEvent = class {
 };
 globalThis.WebSocket = class {};
 
-const { transact, loadGame, money, playerName, BANK_ID } = await import(
-  "../apps/shared/game-state.js"
-);
+const { transact, loadGame, money, playerName, BANK_ID } = await import("../apps/shared/game-state.js");
 
 const ACTIVE_GAME_ID_KEY = "citadelle-active-game-v1";
 const GAME_STORAGE_KEY = "citadelle-bank-game-v1";
@@ -70,10 +68,7 @@ test("transact encaisse un paiement vers la banque", () => {
 
 test("transact refuse un paiement supérieur au solde", () => {
   const game = makeGame();
-  assert.throws(
-    () => transact(game, "p2", "p1", 900, "Loyer"),
-    /n'a pas assez de fonds/,
-  );
+  assert.throws(() => transact(game, "p2", "p1", 900, "Loyer"), /n'a pas assez de fonds/);
   assert.equal(game.players[1].balance, 800);
   assert.equal(game.players[0].balance, 1500);
   assert.equal(game.history.length, 0);
@@ -81,10 +76,7 @@ test("transact refuse un paiement supérieur au solde", () => {
 
 test("transact refuse un compte inconnu", () => {
   const game = makeGame();
-  assert.throws(
-    () => transact(game, "p1", "inconnu", 10, "Virement"),
-    /introuvable/,
-  );
+  assert.throws(() => transact(game, "p1", "inconnu", 10, "Virement"), /introuvable/);
 });
 
 test("transact applique la mutation fournie", () => {
@@ -113,7 +105,7 @@ test("loadGame rejette une partie avec moins de deux joueurs", () => {
   storage.set(ACTIVE_GAME_ID_KEY, "g1");
   storage.set(
     `${GAME_STORAGE_KEY}:g1`,
-    JSON.stringify({ gameId: "g1", players: [{ id: "p1", name: "Alice", balance: 1500 }], history: [] }),
+    JSON.stringify({ gameId: "g1", players: [{ id: "p1", name: "Alice", balance: 1500 }], history: [] })
   );
   assert.throws(() => loadGame(), /partie sauvegardée est invalide/);
 });
@@ -121,10 +113,7 @@ test("loadGame rejette une partie avec moins de deux joueurs", () => {
 test("loadGame rejette une partie corrompue", () => {
   storage.clear();
   storage.set(ACTIVE_GAME_ID_KEY, "g2");
-  storage.set(
-    `${GAME_STORAGE_KEY}:g2`,
-    JSON.stringify({ gameId: "g2", players: "erreur", history: [] }),
-  );
+  storage.set(`${GAME_STORAGE_KEY}:g2`, JSON.stringify({ gameId: "g2", players: "erreur", history: [] }));
   assert.throws(() => loadGame(), /partie sauvegardée est invalide/);
 });
 
@@ -141,7 +130,7 @@ test("loadGame complète les champs manquants d'une partie valide", () => {
       ],
       history: [],
       activePlayer: 7,
-    }),
+    })
   );
   const game = loadGame();
   assert.deepEqual(game.positions, { p1: 0, p2: 0 });

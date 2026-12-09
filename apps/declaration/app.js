@@ -51,7 +51,8 @@ function renderPlayers() {
   targetSelect.disabled = false;
   const sessionPlayer = game.gameId ? currentPlayerId(game.gameId) : null;
   game.players.forEach((player) => {
-    if (!game.gameId || (sessionPlayer && player.id === sessionPlayer)) declarantSelect.add(new Option(player.name, player.id));
+    if (!game.gameId || (sessionPlayer && player.id === sessionPlayer))
+      declarantSelect.add(new Option(player.name, player.id));
     targetSelect.add(new Option(player.name, player.id));
   });
   declarantSelect.value = game.players.some((player) => player.id === selectedDeclarant)
@@ -123,7 +124,9 @@ function renderReview() {
 
 function showStep(step) {
   currentStep = Math.max(0, Math.min(steps.length - 1, step));
-  steps.forEach((section, index) => { section.hidden = index !== currentStep; });
+  steps.forEach((section, index) => {
+    section.hidden = index !== currentStep;
+  });
   document.querySelectorAll("[data-step-indicator]").forEach((item, index) => {
     item.classList.toggle("is-current", index === currentStep);
     if (index === currentStep) item.setAttribute("aria-current", "step");
@@ -136,20 +139,27 @@ function showStep(step) {
   document.querySelector("#discard-draft").hidden = !draft && !editingCaseId;
   document.querySelector("#draft-indicator").hidden = !draft && !editingCaseId;
   document.querySelector("#resume-draft").hidden = !draft;
-  document.querySelector("#form-heading").textContent = editingCaseId ? "Compléter une déclaration" : "Déclarer une situation";
+  document.querySelector("#form-heading").textContent = editingCaseId
+    ? "Compléter une déclaration"
+    : "Déclarer une situation";
   renderEvidence();
   if (currentStep === steps.length - 1) renderReview();
 }
 
 function validateCurrentStep() {
-  const requiredFields = steps[currentStep].querySelectorAll("input[required], select[required], textarea[required]");
+  const requiredFields = steps[currentStep].querySelectorAll(
+    "input[required], select[required], textarea[required]"
+  );
   for (const field of requiredFields) {
     if (!field.checkValidity()) {
       field.reportValidity();
       return false;
     }
   }
-  if (currentStep === 1 && document.querySelector("#declarant").value === document.querySelector("#player").value) {
+  if (
+    currentStep === 1 &&
+    document.querySelector("#declarant").value === document.querySelector("#player").value
+  ) {
     showMessage("Choisissez un joueur différent du déclarant.");
     return false;
   }
@@ -158,10 +168,11 @@ function validateCurrentStep() {
 
 function nextReference() {
   const year = new Date().getFullYear();
-  const sequence = cases.reduce((max, item) => {
-    const match = item.reference?.match(new RegExp(`^DM-${year}-(\\d+)$`));
-    return match ? Math.max(max, Number(match[1])) : max;
-  }, 0) + 1;
+  const sequence =
+    cases.reduce((max, item) => {
+      const match = item.reference?.match(new RegExp(`^DM-${year}-(\\d+)$`));
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0) + 1;
   return `DM-${year}-${String(sequence).padStart(4, "0")}`;
 }
 
@@ -228,9 +239,15 @@ function renderCases() {
   document.querySelector("#empty-cases").hidden = cases.length > 0;
   const draftCount = draft ? 1 : 0;
   document.querySelector("#case-total").textContent = String(cases.length + draftCount);
-  document.querySelector("#case-in-progress").textContent = String(cases.filter((item) => item.status === STATUS_IN_REVIEW).length);
-  document.querySelector("#case-to-complete").textContent = String(cases.filter((item) => item.status === STATUS_MORE_INFO).length);
-  document.querySelector("#case-completed").textContent = String(cases.filter((item) => item.status === STATUS_COMPLETE).length);
+  document.querySelector("#case-in-progress").textContent = String(
+    cases.filter((item) => item.status === STATUS_IN_REVIEW).length
+  );
+  document.querySelector("#case-to-complete").textContent = String(
+    cases.filter((item) => item.status === STATUS_MORE_INFO).length
+  );
+  document.querySelector("#case-completed").textContent = String(
+    cases.filter((item) => item.status === STATUS_COMPLETE).length
+  );
   const attention = cases.filter((item) => item.status === STATUS_MORE_INFO);
   const banner = document.querySelector("#attention-banner");
   banner.hidden = attention.length === 0;
@@ -289,10 +306,8 @@ function completeDeclaration(event) {
   }
 
   const turn = Number.isSafeInteger(game.turnNumber) ? game.turnNumber : 0;
-  const duplicate = cases.find((item) =>
-    item.playerId === target.id &&
-    item.turn === turn &&
-    item.id !== editingCaseId
+  const duplicate = cases.find(
+    (item) => item.playerId === target.id && item.turn === turn && item.id !== editingCaseId
   );
   if (duplicate) {
     showMessage("Vous avez déjà déposé une déclaration contre ce joueur durant ce tour.");
@@ -320,7 +335,10 @@ function completeDeclaration(event) {
       evidence: data.evidence,
       status: STATUS_IN_REVIEW,
       updatedAt: date,
-      history: [...(nextCases[index].history || []), { date, status: STATUS_IN_REVIEW, note: "Complément transmis" }],
+      history: [
+        ...(nextCases[index].history || []),
+        { date, status: STATUS_IN_REVIEW, note: "Complément transmis" },
+      ],
     };
     nextCases[index] = updated;
   } else {
@@ -368,7 +386,8 @@ try {
   if (!Array.isArray(cases)) throw new Error("Les dossiers sauvegardés sont invalides.");
   const savedDraft = localStorage.getItem(draftStorageKey());
   draft = savedDraft ? JSON.parse(savedDraft) : null;
-  if (draft && (typeof draft !== "object" || Array.isArray(draft))) throw new Error("Le brouillon sauvegardé est invalide.");
+  if (draft && (typeof draft !== "object" || Array.isArray(draft)))
+    throw new Error("Le brouillon sauvegardé est invalide.");
 } catch (error) {
   showMessage(`Impossible de charger les données : ${error.message}`);
   game = null;
@@ -380,23 +399,27 @@ renderCases();
 if (draft) loadDraft(draft);
 else showStep(0);
 if (isSpectatorGame(game?.gameId)) {
-  document.querySelectorAll("main button, main input, main select, main textarea")
-    .forEach((control) => { control.disabled = true; });
+  document.querySelectorAll("main button, main input, main select, main textarea").forEach((control) => {
+    control.disabled = true;
+  });
 }
-if (game?.gameId) connectGameEvents(game, (updatedGame) => {
-  game = updatedGame;
-  renderPlayers();
-  renderCases();
-  if (isSpectatorGame(game.gameId)) {
-    document.querySelectorAll("main button, main input, main select, main textarea")
-      .forEach((control) => { control.disabled = true; });
-  }
-}).catch((error) => showMessage(`Connexion à la partie impossible : ${error.message}`));
-else if (!game) restoreLastGame((updatedGame) => {
-  game = updatedGame;
-  renderPlayers();
-  renderCases();
-}).catch((error) => showMessage(`Reprise de la partie impossible : ${error.message}`));
+if (game?.gameId)
+  connectGameEvents(game, (updatedGame) => {
+    game = updatedGame;
+    renderPlayers();
+    renderCases();
+    if (isSpectatorGame(game.gameId)) {
+      document.querySelectorAll("main button, main input, main select, main textarea").forEach((control) => {
+        control.disabled = true;
+      });
+    }
+  }).catch((error) => showMessage(`Connexion à la partie impossible : ${error.message}`));
+else if (!game)
+  restoreLastGame((updatedGame) => {
+    game = updatedGame;
+    renderPlayers();
+    renderCases();
+  }).catch((error) => showMessage(`Reprise de la partie impossible : ${error.message}`));
 
 document.querySelector("#next-step").addEventListener("click", () => {
   if (!validateCurrentStep()) return;

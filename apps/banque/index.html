@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="Gérez les comptes fictifs de votre partie CITADELLE.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="description" content="Gérez les comptes fictifs de votre partie CITADELLE." />
     <title>CITADELLE Banque</title>
-    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
-    <link rel="manifest" href="../../manifest.webmanifest">
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../shared/standalone.css">
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../shared/standalone.css" />
     <script src="../shared/config.js"></script>
     <script type="module" src="app.js"></script>
     <script src="../shared/gamepad.js"></script>
@@ -19,81 +19,203 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="../../index.html" data-citadelle-url="hub"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CITADELLE <span>BANQUE</span></span></a>
+        <a class="brand" href="../../index.html" data-citadelle-url="hub"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CITADELLE <span>BANQUE</span></span></a
+        >
         <nav class="app-nav" aria-label="Applications">
-          <a href="../../index.html#hub" data-citadelle-url="hub">Hub</a><a href="../voyages/index.html" data-citadelle-url="voyages">Voyages</a><a href="../declaration/index.html" data-citadelle-url="declaration">Déclaration</a><a href="../pay/index.html" data-citadelle-url="pay">Pay</a>
+          <a href="../../index.html#hub" data-citadelle-url="hub">Hub</a
+          ><a href="../voyages/index.html" data-citadelle-url="voyages">Voyages</a
+          ><a href="../declaration/index.html" data-citadelle-url="declaration">Déclaration</a
+          ><a href="../pay/index.html" data-citadelle-url="pay">Pay</a>
         </nav>
         <div class="demo-pill"><span class="status-dot" aria-hidden="true"></span> Démonstration</div>
       </header>
       <main class="standalone-content">
-        <section class="standalone-heading"><div><p class="eyebrow">COMPTES & OPÉRATIONS</p><h1>La banque <span>du jeu.</span></h1><p>Créez une partie, gérez les comptes et suivez chaque opération fictive.</p></div><span class="module-stamp">CITADELLE · BANQUE</span></section>
-        <div class="demo-banner standalone-banner"><span class="banner-icon" aria-hidden="true">i</span><span><strong>100 % JEU, 0 % ARGENT RÉEL.</strong> Les soldes et opérations restent sur cet appareil.</span></div>
+        <section class="standalone-heading">
+          <div>
+            <p class="eyebrow">COMPTES & OPÉRATIONS</p>
+            <h1>La banque <span>du jeu.</span></h1>
+            <p>Créez une partie, gérez les comptes et suivez chaque opération fictive.</p>
+          </div>
+          <span class="module-stamp">CITADELLE · BANQUE</span>
+        </section>
+        <div class="demo-banner standalone-banner">
+          <span class="banner-icon" aria-hidden="true">i</span
+          ><span
+            ><strong>100 % JEU, 0 % ARGENT RÉEL.</strong> Les soldes et opérations restent sur cet
+            appareil.</span
+          >
+        </div>
         <div id="setup-screen" class="standalone-grid">
-          <section class="panel standalone-panel"><p class="eyebrow">NOUVELLE PARTIE</p><h2>Qui joue aujourd'hui ?</h2>
+          <section class="panel standalone-panel">
+            <p class="eyebrow">NOUVELLE PARTIE</p>
+            <h2>Qui joue aujourd'hui ?</h2>
             <form id="setup-form" class="standalone-form">
               <label class="field-label" for="player-names">Joueurs (un nom par ligne, 2 à 6)</label>
-              <textarea id="player-names" rows="5" maxlength="160" required>Joueur 1
+              <textarea id="player-names" rows="5" maxlength="160" required>
+Joueur 1
 Joueur 2</textarea>
               <label class="field-label" for="starting-balance">Capital de départ par joueur</label>
-              <input id="starting-balance" type="number" min="0" max="999999999" step="1" value="1500" required>
-              <button class="primary-button" type="submit">Créer la partie <span aria-hidden="true">→</span></button>
+              <input
+                id="starting-balance"
+                type="number"
+                min="0"
+                max="999999999"
+                step="1"
+                value="1500"
+                required
+              />
+              <button class="primary-button" type="submit">
+                Créer la partie <span aria-hidden="true">→</span>
+              </button>
             </form>
           </section>
-          <section class="panel standalone-panel"><p class="eyebrow">À SAVOIR</p><h2>Votre table, vos règles.</h2><p class="game-subtitle">Les comptes sont enregistrés localement dans ce navigateur et partagés avec les autres applications CITADELLE de ce prototype. Vous pouvez effectuer des virements entre joueurs ou avec la banque.</p></section>
+          <section class="panel standalone-panel">
+            <p class="eyebrow">À SAVOIR</p>
+            <h2>Votre table, vos règles.</h2>
+            <p class="game-subtitle">
+              Les comptes sont enregistrés localement dans ce navigateur et partagés avec les autres
+              applications CITADELLE de ce prototype. Vous pouvez effectuer des virements entre joueurs ou
+              avec la banque.
+            </p>
+          </section>
         </div>
         <div id="game-screen" hidden>
           <section class="panel standalone-panel">
-            <div class="panel-heading"><div><p class="eyebrow">VOTRE TABLE</p><h2 id="welcome-heading">Vos finances en un coup d'œil.</h2><p id="last-updated" class="game-subtitle"></p></div><div class="standalone-actions"><span id="player-count" class="count-badge"></span><button id="new-game" class="quiet-button" type="button">Nouvelle partie</button></div></div>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">VOTRE TABLE</p>
+                <h2 id="welcome-heading">Vos finances en un coup d'œil.</h2>
+                <p id="last-updated" class="game-subtitle"></p>
+              </div>
+              <div class="standalone-actions">
+                <span id="player-count" class="count-badge"></span
+                ><button id="new-game" class="quiet-button" type="button">Nouvelle partie</button>
+              </div>
+            </div>
             <ul id="players-list" class="standalone-list"></ul>
           </section>
           <div class="standalone-grid bank-overview">
             <section class="panel standalone-panel">
-              <div class="panel-heading"><div><p class="eyebrow">MES COMPTES</p><h2>Épargne & projets</h2></div><label class="account-player-field">Joueur<select id="account-player" aria-label="Joueur dont afficher les comptes"></select></label></div>
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">MES COMPTES</p>
+                  <h2>Épargne & projets</h2>
+                </div>
+                <label class="account-player-field"
+                  >Joueur<select id="account-player" aria-label="Joueur dont afficher les comptes"></select
+                ></label>
+              </div>
               <div id="account-balances" class="account-balance-grid"></div>
-              <div class="project-progress"><div><span>Projet « Les clés de chez vous »</span><strong id="project-progress-label">0 %</strong></div><progress id="project-progress" max="100" value="0"></progress></div>
+              <div class="project-progress">
+                <div>
+                  <span>Projet « Les clés de chez vous »</span
+                  ><strong id="project-progress-label">0 %</strong>
+                </div>
+                <progress id="project-progress" max="100" value="0"></progress>
+              </div>
               <form id="savings-form" class="standalone-form savings-form">
                 <p class="eyebrow">VIREMENT ENTRE MES COMPTES</p>
-                <label class="field-label" for="savings-from">De</label><select id="savings-from" required><option value="checking">Compte courant</option><option value="savings">Livret A</option><option value="project">Épargne projets</option></select>
-                <label class="field-label" for="savings-to">Vers</label><select id="savings-to" required><option value="savings">Livret A</option><option value="checking">Compte courant</option><option value="project">Épargne projets</option></select>
-                <label class="field-label" for="savings-amount">Montant fictif</label><input id="savings-amount" type="number" min="1" max="999999999" step="1" required>
-                <button class="primary-button" type="submit">Alimenter mon épargne <span aria-hidden="true">→</span></button>
+                <label class="field-label" for="savings-from">De</label
+                ><select id="savings-from" required>
+                  <option value="checking">Compte courant</option>
+                  <option value="savings">Livret A</option>
+                  <option value="project">Épargne projets</option>
+                </select>
+                <label class="field-label" for="savings-to">Vers</label
+                ><select id="savings-to" required>
+                  <option value="savings">Livret A</option>
+                  <option value="checking">Compte courant</option>
+                  <option value="project">Épargne projets</option>
+                </select>
+                <label class="field-label" for="savings-amount">Montant fictif</label
+                ><input id="savings-amount" type="number" min="1" max="999999999" step="1" required />
+                <button class="primary-button" type="submit">
+                  Alimenter mon épargne <span aria-hidden="true">→</span>
+                </button>
               </form>
             </section>
             <section class="panel standalone-panel card-account-panel">
-              <p class="eyebrow">MA CARTE</p><h2>Carte de débit immédiat</h2>
-              <div class="demo-card"><span>CITADELLE</span><strong>•••• 2026</strong><span>CARTE FICTIVE</span></div>
+              <p class="eyebrow">MA CARTE</p>
+              <h2>Carte de débit immédiat</h2>
+              <div class="demo-card">
+                <span>CITADELLE</span><strong>•••• 2026</strong><span>CARTE FICTIVE</span>
+              </div>
               <p id="card-status" class="game-subtitle">Carte active</p>
               <button id="toggle-card" class="quiet-button" type="button">Verrouiller la carte</button>
-              <div class="monthly-cap"><div><span>Paiements du mois</span><strong id="monthly-spend">0 M / 3 000 M</strong></div><progress id="monthly-progress" max="3000" value="0"></progress></div>
+              <div class="monthly-cap">
+                <div><span>Paiements du mois</span><strong id="monthly-spend">0 M / 3 000 M</strong></div>
+                <progress id="monthly-progress" max="3000" value="0"></progress>
+              </div>
               <form id="card-payment-form" class="standalone-form card-payment-form">
                 <p class="eyebrow">PAYER AVEC MA CARTE</p>
-                <label class="field-label" for="card-payment-receiver">Destinataire</label><select id="card-payment-receiver" required></select>
-                <label class="field-label" for="card-payment-amount">Montant fictif</label><input id="card-payment-amount" type="number" min="1" max="999999999" step="1" required>
-                <label class="field-label" for="card-payment-description">Libellé (facultatif)</label><input id="card-payment-description" type="text" maxlength="60" placeholder="Achat, service…">
-                <button id="card-payment-submit" class="primary-button" type="submit">Payer avec la carte <span aria-hidden="true">→</span></button>
-                <p class="form-help">Plafond fictif de 3 000 M par mois. Le verrouillage bloque les paiements par carte.</p>
+                <label class="field-label" for="card-payment-receiver">Destinataire</label
+                ><select id="card-payment-receiver" required></select>
+                <label class="field-label" for="card-payment-amount">Montant fictif</label
+                ><input id="card-payment-amount" type="number" min="1" max="999999999" step="1" required />
+                <label class="field-label" for="card-payment-description">Libellé (facultatif)</label
+                ><input
+                  id="card-payment-description"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Achat, service…"
+                />
+                <button id="card-payment-submit" class="primary-button" type="submit">
+                  Payer avec la carte <span aria-hidden="true">→</span>
+                </button>
+                <p class="form-help">
+                  Plafond fictif de 3 000 M par mois. Le verrouillage bloque les paiements par carte.
+                </p>
               </form>
             </section>
           </div>
           <div class="standalone-grid">
-            <section class="panel standalone-panel"><p class="eyebrow">MOUVEMENT DE FONDS</p><h2>Nouvelle transaction</h2>
+            <section class="panel standalone-panel">
+              <p class="eyebrow">MOUVEMENT DE FONDS</p>
+              <h2>Nouvelle transaction</h2>
               <form id="transaction-form" class="standalone-form">
-                <label class="field-label" for="payer">De</label><select id="payer" required></select>
-                <label class="field-label" for="receiver">Vers</label><select id="receiver" required></select>
-                <label class="field-label" for="amount">Montant fictif</label><input id="amount" type="number" min="1" max="999999999" step="1" required>
-                <label class="field-label" for="description">Motif (facultatif)</label><input id="description" type="text" maxlength="60" placeholder="Loyer, achat, taxe…">
-                <button class="primary-button" type="submit">Valider l'opération <span aria-hidden="true">→</span></button>
+                <label class="field-label" for="payer">De</label
+                ><select id="payer" required></select>
+                <label class="field-label" for="receiver">Vers</label
+                ><select id="receiver" required></select>
+                <label class="field-label" for="amount">Montant fictif</label
+                ><input id="amount" type="number" min="1" max="999999999" step="1" required />
+                <label class="field-label" for="description">Motif (facultatif)</label
+                ><input id="description" type="text" maxlength="60" placeholder="Loyer, achat, taxe…" />
+                <button class="primary-button" type="submit">
+                  Valider l'opération <span aria-hidden="true">→</span>
+                </button>
               </form>
             </section>
-            <section class="panel standalone-panel"><div class="panel-heading"><div><p class="eyebrow">GARDEZ LE FIL</p><h2>Historique</h2></div><div class="standalone-actions"><button id="export-history" class="quiet-button" type="button">Exporter CSV</button><button id="undo" class="quiet-button" type="button" disabled>↶ Annuler</button></div></div>
-              <label class="field-label" for="history-search">Rechercher une opération</label><input id="history-search" class="history-search" type="search" placeholder="Nom, libellé, montant…">
-              <ol id="history-list" class="standalone-list"></ol><p id="empty-history" class="standalone-empty">Les opérations apparaîtront ici.</p>
+            <section class="panel standalone-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">GARDEZ LE FIL</p>
+                  <h2>Historique</h2>
+                </div>
+                <div class="standalone-actions">
+                  <button id="export-history" class="quiet-button" type="button">Exporter CSV</button
+                  ><button id="undo" class="quiet-button" type="button" disabled>↶ Annuler</button>
+                </div>
+              </div>
+              <label class="field-label" for="history-search">Rechercher une opération</label
+              ><input
+                id="history-search"
+                class="history-search"
+                type="search"
+                placeholder="Nom, libellé, montant…"
+              />
+              <ol id="history-list" class="standalone-list"></ol>
+              <p id="empty-history" class="standalone-empty">Les opérations apparaîtront ici.</p>
             </section>
           </div>
         </div>
         <p id="message" class="standalone-message" role="status" aria-live="polite"></p>
       </main>
-      <footer class="footer"><span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Banque · Sauvegarde locale</span></footer>
+      <footer class="footer">
+        <span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Banque · Sauvegarde locale</span>
+      </footer>
     </div>
   </body>
 </html>

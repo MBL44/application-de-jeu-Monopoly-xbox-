@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="Créez ou rejoignez une partie CITADELLE multijoueur.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta name="description" content="Créez ou rejoignez une partie CITADELLE multijoueur." />
     <title>CITADELLE · Parties multijoueur</title>
-    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
-    <link rel="manifest" href="../../manifest.webmanifest">
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../shared/standalone.css">
-    <link rel="stylesheet" href="multiplayer.css">
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../shared/standalone.css" />
+    <link rel="stylesheet" href="multiplayer.css" />
     <script src="../shared/config.js"></script>
     <script type="module" src="app.js"></script>
     <script src="../shared/gamepad.js"></script>
@@ -20,18 +20,37 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="../../index.html" data-citadelle-url="hub"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CITADELLE <span>PARTIES</span></span></a>
+        <a class="brand" href="../../index.html" data-citadelle-url="hub"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CITADELLE <span>PARTIES</span></span></a
+        >
         <nav class="app-nav" aria-label="Applications">
-          <a href="../../index.html#hub" data-citadelle-url="hub">Hub</a><a href="../banque/index.html" data-citadelle-url="banque">Banque</a><a href="../voyages/index.html" data-citadelle-url="voyages">Voyages</a><a href="../declaration/index.html" data-citadelle-url="declaration">Déclaration</a><a href="../pay/index.html" data-citadelle-url="pay">Pay</a>
+          <a href="../../index.html#hub" data-citadelle-url="hub">Hub</a
+          ><a href="../banque/index.html" data-citadelle-url="banque">Banque</a
+          ><a href="../voyages/index.html" data-citadelle-url="voyages">Voyages</a
+          ><a href="../declaration/index.html" data-citadelle-url="declaration">Déclaration</a
+          ><a href="../pay/index.html" data-citadelle-url="pay">Pay</a>
         </nav>
-        <span id="connection-status" class="connection-pill is-connecting"><span class="status-dot" aria-hidden="true"></span>Connexion…</span>
+        <span id="connection-status" class="connection-pill is-connecting"
+          ><span class="status-dot" aria-hidden="true"></span>Connexion…</span
+        >
       </header>
       <main class="standalone-content">
         <section class="standalone-heading">
-          <div><p class="eyebrow">SALONS DE JEU</p><h1>La partie <span>se joue ensemble.</span></h1><p>Créez une table privée, rejoignez le matchmaking public ou observez une partie.</p></div>
+          <div>
+            <p class="eyebrow">SALONS DE JEU</p>
+            <h1>La partie <span>se joue ensemble.</span></h1>
+            <p>Créez une table privée, rejoignez le matchmaking public ou observez une partie.</p>
+          </div>
           <span class="module-stamp">MULTIJOUEUR · TEMPS RÉEL</span>
         </section>
-        <div class="demo-banner standalone-banner"><span class="banner-icon" aria-hidden="true">i</span><span><strong>PROTOTYPE DE SALON.</strong> Les parties et pseudonymes sont stockés sur le serveur local. Aucun compte externe n'est utilisé.</span></div>
+        <div class="demo-banner standalone-banner">
+          <span class="banner-icon" aria-hidden="true">i</span
+          ><span
+            ><strong>PROTOTYPE DE SALON.</strong> Les parties et pseudonymes sont stockés sur le serveur
+            local. Aucun compte externe n'est utilisé.</span
+          >
+        </div>
         <p id="message" class="standalone-message" role="status" aria-live="polite"></p>
 
         <section id="lobby" class="multiplayer-columns">
@@ -39,86 +58,244 @@
             <section class="panel standalone-panel profile-panel">
               <p class="eyebrow">VOTRE PROFIL DE JEU</p>
               <label class="field-label" for="player-name">Pseudonyme</label>
-              <input id="player-name" class="multiplayer-input" type="text" maxlength="24" autocomplete="nickname" placeholder="Ex. Capitaine Canard">
+              <input
+                id="player-name"
+                class="multiplayer-input"
+                type="text"
+                maxlength="24"
+                autocomplete="nickname"
+                placeholder="Ex. Capitaine Canard"
+              />
               <p class="form-help">Ce nom sera visible par les joueurs du salon.</p>
             </section>
             <section class="panel standalone-panel">
-              <p class="eyebrow">NOUVELLE TABLE</p><h2>Créer une partie</h2>
+              <p class="eyebrow">NOUVELLE TABLE</p>
+              <h2>Créer une partie</h2>
               <form id="create-form" class="standalone-form multiplayer-form">
                 <label class="field-label" for="visibility">Accès</label>
-                <select id="visibility"><option value="private">Privée · code d'invitation</option><option value="public">Publique · matchmaking</option></select>
+                <select id="visibility">
+                  <option value="private">Privée · code d'invitation</option>
+                  <option value="public">Publique · matchmaking</option>
+                </select>
                 <label class="field-label" for="mode">Mode de jeu</label>
-                <select id="mode"><option value="standard">Classique</option><option value="quick">Rapide · loyers x2, enchères activées</option><option value="async">Tour par tour asynchrone</option></select>
+                <select id="mode">
+                  <option value="standard">Classique</option>
+                  <option value="quick">Rapide · loyers x2, enchères activées</option>
+                  <option value="async">Tour par tour asynchrone</option>
+                </select>
                 <div class="multiplayer-field-pair">
-                  <label class="field-label" for="starting-balance">Capital de départ<input id="starting-balance" type="number" min="0" max="999999999" step="1" value="1500"></label>
-                  <label class="field-label" for="max-players">Places totales<select id="max-players"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+                  <label class="field-label" for="starting-balance"
+                    >Capital de départ<input
+                      id="starting-balance"
+                      type="number"
+                      min="0"
+                      max="999999999"
+                      step="1"
+                      value="1500"
+                  /></label>
+                  <label class="field-label" for="max-players"
+                    >Places totales<select id="max-players">
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                      <option>5</option>
+                      <option selected>6</option>
+                    </select></label
+                  >
                 </div>
                 <div class="multiplayer-field-pair">
-                  <label class="field-label" for="ai-players">Pions IA<select id="ai-players"><option value="0">Aucun</option><option value="1">1 pion</option><option value="2">2 pions</option><option value="3">3 pions</option></select></label>
-                  <label class="field-label" for="turn-duration">Délai du tour<select id="turn-duration"><option value="30">30 secondes</option><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="300">5 minutes</option></select></label>
+                  <label class="field-label" for="ai-players"
+                    >Pions IA<select id="ai-players">
+                      <option value="0">Aucun</option>
+                      <option value="1">1 pion</option>
+                      <option value="2">2 pions</option>
+                      <option value="3">3 pions</option>
+                    </select></label
+                  >
+                  <label class="field-label" for="turn-duration"
+                    >Délai du tour<select id="turn-duration">
+                      <option value="30">30 secondes</option>
+                      <option value="60">1 minute</option>
+                      <option value="120" selected>2 minutes</option>
+                      <option value="300">5 minutes</option>
+                    </select></label
+                  >
                 </div>
-                <label class="field-label" for="game-duration">Limite de partie<select id="game-duration"><option value="0">Aucune</option><option value="60">1 heure</option><option value="1440">24 heures</option><option value="10080">7 jours</option></select></label>
-                <label class="multiplayer-check"><input id="allow-spectators" type="checkbox" checked> Autoriser les spectateurs</label>
-                <label class="multiplayer-check"><input id="free-parking" type="checkbox"> Parc Gratuit avec jackpot</label>
-                <label class="multiplayer-check"><input id="loans-allowed" type="checkbox"> Prêts autorisés</label>
-                <button class="primary-button" type="submit">Créer le salon <span aria-hidden="true">→</span></button>
+                <label class="field-label" for="game-duration"
+                  >Limite de partie<select id="game-duration">
+                    <option value="0">Aucune</option>
+                    <option value="60">1 heure</option>
+                    <option value="1440">24 heures</option>
+                    <option value="10080">7 jours</option>
+                  </select></label
+                >
+                <label class="multiplayer-check"
+                  ><input id="allow-spectators" type="checkbox" checked /> Autoriser les spectateurs</label
+                >
+                <label class="multiplayer-check"
+                  ><input id="free-parking" type="checkbox" /> Parc Gratuit avec jackpot</label
+                >
+                <label class="multiplayer-check"
+                  ><input id="loans-allowed" type="checkbox" /> Prêts autorisés</label
+                >
+                <button class="primary-button" type="submit">
+                  Créer le salon <span aria-hidden="true">→</span>
+                </button>
               </form>
             </section>
             <section class="panel standalone-panel">
-              <p class="eyebrow">CODE D'INVITATION</p><h2>Rejoindre une table</h2>
+              <p class="eyebrow">CODE D'INVITATION</p>
+              <h2>Rejoindre une table</h2>
               <form id="join-form" class="join-form">
                 <label class="visually-hidden" for="join-code">Code d'invitation</label>
-                <input id="join-code" class="multiplayer-input" type="text" maxlength="36" placeholder="Code à 6 caractères ou identifiant de partie" required>
-                <div class="join-actions"><button class="primary-button" type="submit">Rejoindre comme joueur</button><button id="spectate-button" class="quiet-button" type="button">Observer</button></div>
+                <input
+                  id="join-code"
+                  class="multiplayer-input"
+                  type="text"
+                  maxlength="36"
+                  placeholder="Code à 6 caractères ou identifiant de partie"
+                  required
+                />
+                <div class="join-actions">
+                  <button class="primary-button" type="submit">Rejoindre comme joueur</button
+                  ><button id="spectate-button" class="quiet-button" type="button">Observer</button>
+                </div>
               </form>
             </section>
           </div>
           <section class="panel standalone-panel public-rooms-panel">
-            <div class="panel-heading"><div><p class="eyebrow">MATCHMAKING</p><h2>Parties publiques</h2></div><button id="refresh-rooms" class="quiet-button" type="button">Actualiser</button></div>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MATCHMAKING</p>
+                <h2>Parties publiques</h2>
+              </div>
+              <button id="refresh-rooms" class="quiet-button" type="button">Actualiser</button>
+            </div>
             <ol id="public-rooms" class="standalone-list"></ol>
-            <p id="empty-rooms" class="standalone-empty">Aucune partie publique en attente. Créez-en une pour ouvrir une table.</p>
+            <p id="empty-rooms" class="standalone-empty">
+              Aucune partie publique en attente. Créez-en une pour ouvrir une table.
+            </p>
           </section>
         </section>
 
         <section id="room-panel" class="panel standalone-panel room-panel" hidden>
           <div class="panel-heading room-heading">
-            <div><p id="room-eyebrow" class="eyebrow">SALON PRIVÉ</p><h2 id="room-title">Votre table</h2><p id="room-description" class="form-help"></p></div>
-            <div class="invite-code"><span>CODE D'INVITATION</span><strong id="invite-code"></strong><button id="copy-code" class="quiet-button" type="button">Copier</button></div>
+            <div>
+              <p id="room-eyebrow" class="eyebrow">SALON PRIVÉ</p>
+              <h2 id="room-title">Votre table</h2>
+              <p id="room-description" class="form-help"></p>
+            </div>
+            <div class="invite-code">
+              <span>CODE D'INVITATION</span><strong id="invite-code"></strong
+              ><button id="copy-code" class="quiet-button" type="button">Copier</button>
+            </div>
           </div>
           <div class="room-columns">
             <div>
-              <section class="room-section"><div class="panel-heading"><div><p class="eyebrow">PLACES</p><h3>Les joueurs</h3></div><span id="room-seat-count" class="count-badge"></span></div><ol id="room-players" class="standalone-list"></ol></section>
+              <section class="room-section">
+                <div class="panel-heading">
+                  <div>
+                    <p class="eyebrow">PLACES</p>
+                    <h3>Les joueurs</h3>
+                  </div>
+                  <span id="room-seat-count" class="count-badge"></span>
+                </div>
+                <ol id="room-players" class="standalone-list"></ol>
+              </section>
               <form id="room-settings-form" class="room-settings standalone-form" hidden>
                 <p class="eyebrow">RÉGLAGES DE L'HÔTE</p>
                 <div class="multiplayer-field-pair">
-                  <label class="field-label" for="room-mode">Mode<select id="room-mode"><option value="standard">Classique</option><option value="quick">Rapide</option><option value="async">Asynchrone</option></select></label>
-                  <label class="field-label" for="room-visibility">Accès<select id="room-visibility"><option value="private">Privée</option><option value="public">Publique</option></select></label>
+                  <label class="field-label" for="room-mode"
+                    >Mode<select id="room-mode">
+                      <option value="standard">Classique</option>
+                      <option value="quick">Rapide</option>
+                      <option value="async">Asynchrone</option>
+                    </select></label
+                  >
+                  <label class="field-label" for="room-visibility"
+                    >Accès<select id="room-visibility">
+                      <option value="private">Privée</option>
+                      <option value="public">Publique</option>
+                    </select></label
+                  >
                 </div>
                 <div class="multiplayer-field-pair">
-                  <label class="field-label" for="room-starting-balance">Capital<input id="room-starting-balance" type="number" min="0" max="999999999" step="1"></label>
-                  <label class="field-label" for="room-max-players">Places<select id="room-max-players"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+                  <label class="field-label" for="room-starting-balance"
+                    >Capital<input id="room-starting-balance" type="number" min="0" max="999999999" step="1"
+                  /></label>
+                  <label class="field-label" for="room-max-players"
+                    >Places<select id="room-max-players">
+                      <option>2</option>
+                      <option>3</option>
+                      <option>4</option>
+                      <option>5</option>
+                      <option>6</option>
+                    </select></label
+                  >
                 </div>
-                <label class="field-label" for="room-ai-players">Pions IA<select id="room-ai-players"><option value="0">Aucun</option><option value="1">1 pion</option><option value="2">2 pions</option><option value="3">3 pions</option><option value="4">4 pions</option><option value="5">5 pions</option></select></label>
-                <label class="multiplayer-check"><input id="room-spectators" type="checkbox"> Autoriser les spectateurs</label>
-                <label class="multiplayer-check"><input id="room-parking" type="checkbox"> Parc Gratuit avec jackpot</label>
-                <label class="multiplayer-check"><input id="room-loans" type="checkbox"> Prêts autorisés</label>
+                <label class="field-label" for="room-ai-players"
+                  >Pions IA<select id="room-ai-players">
+                    <option value="0">Aucun</option>
+                    <option value="1">1 pion</option>
+                    <option value="2">2 pions</option>
+                    <option value="3">3 pions</option>
+                    <option value="4">4 pions</option>
+                    <option value="5">5 pions</option>
+                  </select></label
+                >
+                <label class="multiplayer-check"
+                  ><input id="room-spectators" type="checkbox" /> Autoriser les spectateurs</label
+                >
+                <label class="multiplayer-check"
+                  ><input id="room-parking" type="checkbox" /> Parc Gratuit avec jackpot</label
+                >
+                <label class="multiplayer-check"
+                  ><input id="room-loans" type="checkbox" /> Prêts autorisés</label
+                >
                 <button class="quiet-button" type="submit">Enregistrer les réglages</button>
               </form>
               <div class="room-actions">
-                <button id="start-game" class="primary-button" type="button">Lancer la partie <span aria-hidden="true">→</span></button>
-                <button id="open-game" class="primary-button" type="button" hidden>Ouvrir le plateau <span aria-hidden="true">→</span></button>
+                <button id="start-game" class="primary-button" type="button">
+                  Lancer la partie <span aria-hidden="true">→</span>
+                </button>
+                <button id="open-game" class="primary-button" type="button" hidden>
+                  Ouvrir le plateau <span aria-hidden="true">→</span>
+                </button>
                 <button id="leave-room" class="quiet-button" type="button">Quitter le salon</button>
               </div>
             </div>
-            <section class="room-section chat-panel"><div class="panel-heading"><div><p class="eyebrow">MESSAGERIE DE LA PARTIE</p><h3>Chat du salon</h3></div><span class="count-badge">Temps réel</span></div>
+            <section class="room-section chat-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">MESSAGERIE DE LA PARTIE</p>
+                  <h3>Chat du salon</h3>
+                </div>
+                <span class="count-badge">Temps réel</span>
+              </div>
               <ol id="chat-messages" class="chat-messages" aria-live="polite"></ol>
-              <form id="chat-form" class="chat-form"><label class="visually-hidden" for="chat-text">Message</label><input id="chat-text" class="multiplayer-input" type="text" maxlength="500" placeholder="Écrire un message…" required><button class="primary-button" type="submit">Envoyer</button></form>
+              <form id="chat-form" class="chat-form">
+                <label class="visually-hidden" for="chat-text">Message</label
+                ><input
+                  id="chat-text"
+                  class="multiplayer-input"
+                  type="text"
+                  maxlength="500"
+                  placeholder="Écrire un message…"
+                  required
+                /><button class="primary-button" type="submit">Envoyer</button>
+              </form>
             </section>
           </div>
-          <section id="results-panel" class="results-panel" hidden><p class="eyebrow">PARTIE ARCHIVÉE</p><h3>Résultats</h3><ol id="results-list" class="standalone-list"></ol></section>
+          <section id="results-panel" class="results-panel" hidden>
+            <p class="eyebrow">PARTIE ARCHIVÉE</p>
+            <h3>Résultats</h3>
+            <ol id="results-list" class="standalone-list"></ol>
+          </section>
         </section>
       </main>
-      <footer class="footer"><span>Parties et pseudonymes · serveur local</span><span>CITADELLE · Multijoueur</span></footer>
+      <footer class="footer">
+        <span>Parties et pseudonymes · serveur local</span><span>CITADELLE · Multijoueur</span>
+      </footer>
     </div>
   </body>
 </html>

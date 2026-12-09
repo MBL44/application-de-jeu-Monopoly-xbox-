@@ -19,7 +19,8 @@ export async function GET(request, { params }) {
     const token = request.headers.get("authorization") || "";
     const code = new URL(request.url).searchParams.get("code")?.toUpperCase();
     if (token || request.headers.get("cookie")) await memberFromRequest(room, request);
-    else if (!room.settings.allowSpectators || code !== room.code) fail("Cette partie n'est pas accessible sans jeton.", 401);
+    else if (!room.settings.allowSpectators || code !== room.code)
+      fail("Cette partie n'est pas accessible sans jeton.", 401);
     return Response.json({
       room: publicRoom(room),
       state: room.state,
@@ -41,13 +42,17 @@ export async function PATCH(request, { params }) {
     const body = await request.json();
     const baseRevision = Number(request.headers.get("if-match") || body.baseRevision);
     if (!Number.isSafeInteger(baseRevision) || baseRevision !== room.revision) {
-      return Response.json({ error: "État concurrent", state: room.state, revision: room.revision }, { status: 409 });
+      return Response.json(
+        { error: "État concurrent", state: room.state, revision: room.revision },
+        { status: 409 }
+      );
     }
     if (!validGameState(room, body.state)) fail("L'état envoyé est invalide.");
     const revision = room.revision + 1;
     const state = { ...body.state, settings: room.settings, status: "running", syncRevision: revision };
     const now = Date.now();
-    const reachedTarget = room.settings.targetWealth > 0 &&
+    const reachedTarget =
+      room.settings.targetWealth > 0 &&
       state.players.some((player) => playerWealth(state, player) >= room.settings.targetWealth);
     if (reachedTarget) {
       state.status = "finished";
@@ -55,29 +60,46 @@ export async function PATCH(request, { params }) {
     }
     const rooms = await roomsCollection();
     const result = await rooms.updateOne(
-      { _id: room._id, status: "running", revision: baseRevision, "players.id": member.id, "players.abandoned": { $ne: true } },
+      {
+        _id: room._id,
+        status: "running",
+        revision: baseRevision,
+        "players.id": member.id,
+        "players.abandoned": { $ne: true },
+      },
       {
         $set: {
           state,
           revision,
           updatedAt: now,
-          ...(reachedTarget ? {
-            status: "finished",
-            finishedAt: now,
-            finishReason: "wealth-target",
-            results: makeResults(state, room.players),
-            turnDeadlineAt: null,
-          } : {}),
-          ...(!reachedTarget ? {
-            turnDeadlineAt: room.settings.turnDurationSeconds ? now + room.settings.turnDurationSeconds * 1000 : null,
-          } : {}),
+          ...(reachedTarget
+            ? {
+                status: "finished",
+                finishedAt: now,
+                finishReason: "wealth-target",
+                results: makeResults(state, room.players),
+                turnDeadlineAt: null,
+              }
+            : {}),
+          ...(!reachedTarget
+            ? {
+                turnDeadlineAt: room.settings.turnDurationSeconds
+                  ? now + room.settings.turnDurationSeconds * 1000
+                  : null,
+              }
+            : {}),
         },
-        $push: { events: { $each: [{ type: "game:updated", at: now, playerId: member.id, revision }], $slice: -500 } },
-      },
+        $push: {
+          events: { $each: [{ type: "game:updated", at: now, playerId: member.id, revision }], $slice: -500 },
+        },
+      }
     );
     if (result.modifiedCount !== 1) {
       const latest = await findRoom(room._id);
-      return Response.json({ error: "État concurrent", state: latest.state, revision: latest.revision }, { status: 409 });
+      return Response.json(
+        { error: "État concurrent", state: latest.state, revision: latest.revision },
+        { status: 409 }
+      );
     }
     return Response.json({ gameId: room._id, revision, finished: reachedTarget });
   } catch (error) {

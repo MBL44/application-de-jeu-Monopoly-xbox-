@@ -16,10 +16,14 @@ export const runtime = "nodejs";
 export async function GET() {
   try {
     const rooms = await roomsCollection();
-    const available = await rooms.find(
-      { "settings.visibility": "public", status: "waiting", lifecycle: { $ne: "archived" } },
-      { projection: { _id: 1, code: 1, settings: 1, players: 1, createdAt: 1 } },
-    ).sort({ createdAt: 1 }).limit(50).toArray();
+    const available = await rooms
+      .find(
+        { "settings.visibility": "public", status: "waiting", lifecycle: { $ne: "archived" } },
+        { projection: { _id: 1, code: 1, settings: 1, players: 1, createdAt: 1 } }
+      )
+      .sort({ createdAt: 1 })
+      .limit(50)
+      .toArray();
     return Response.json({
       rooms: available.map((room) => ({
         gameId: room._id,
@@ -41,7 +45,10 @@ export async function POST(request) {
     const body = await request.json();
     const name = cleanName(body.name);
     const settings = cleanSettings(body.settings);
-    if (settings.aiPlayers + 1 > settings.maxPlayers) throw Object.assign(new Error("Le nombre de pions IA dépasse les places disponibles."), { status: 400 });
+    if (settings.aiPlayers + 1 > settings.maxPlayers)
+      throw Object.assign(new Error("Le nombre de pions IA dépasse les places disponibles."), {
+        status: 400,
+      });
     const token = makeToken();
     const member = {
       id: randomUUID(),
@@ -74,7 +81,7 @@ export async function POST(request) {
     const cookie = await createBrowserSession(request, room._id, member);
     return Response.json(
       { room: publicRoom(room), playerId: member.id, token, role: "player" },
-      { status: 201, headers: { "Set-Cookie": cookie } },
+      { status: 201, headers: { "Set-Cookie": cookie } }
     );
   } catch (error) {
     return apiError(error);

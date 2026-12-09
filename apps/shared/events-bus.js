@@ -81,8 +81,7 @@ export function isSpectatorGame(gameId = getActiveGameId()) {
 class EventBusClient {
   constructor() {
     this.serverless = Boolean(
-      window.CITADELLE_API_MODE === "polling" ||
-      (location.port !== "4173" && location.port !== "4174"),
+      window.CITADELLE_API_MODE === "polling" || (location.port !== "4173" && location.port !== "4174")
     );
     this.socket = null;
     this.connecting = null;
@@ -125,7 +124,8 @@ class EventBusClient {
       if (!this.lobbyPollTimer) {
         this.dispatch("connection", { connected: true });
         this.lobbyPollTimer = setInterval(() => {
-          this.requestServerless("lobby:list").then((response) => this.dispatch("lobby:update", response))
+          this.requestServerless("lobby:list")
+            .then((response) => this.dispatch("lobby:update", response))
             .catch((error) => this.dispatch("connection-error", { message: error.message }));
         }, 5000);
       }
@@ -144,16 +144,20 @@ class EventBusClient {
           reject(new Error("Le serveur multijoueur ne répond pas."));
         }
       }, 8000);
-      socket.addEventListener("open", () => {
-        clearTimeout(timeout);
-        this.reconnectDelay = 500;
-        this.dispatch("connection", { connected: true });
-        if (this.resumeOnOpen && this.gameContext) {
-          this.resumeOnOpen = false;
-          this.resumeContext();
-        }
-        resolve();
-      }, { once: true });
+      socket.addEventListener(
+        "open",
+        () => {
+          clearTimeout(timeout);
+          this.reconnectDelay = 500;
+          this.dispatch("connection", { connected: true });
+          if (this.resumeOnOpen && this.gameContext) {
+            this.resumeOnOpen = false;
+            this.resumeContext();
+          }
+          resolve();
+        },
+        { once: true }
+      );
       socket.addEventListener("message", (event) => this.receive(event.data));
       socket.addEventListener("close", () => {
         clearTimeout(timeout);
@@ -191,7 +195,8 @@ class EventBusClient {
   async request(type, payload = {}, timeoutMs = 10000) {
     await this.connect();
     if (this.serverless) return this.requestServerless(type, payload);
-    if (this.socket?.readyState !== WebSocket.OPEN) throw new Error("La connexion multijoueur n'est pas disponible.");
+    if (this.socket?.readyState !== WebSocket.OPEN)
+      throw new Error("La connexion multijoueur n'est pas disponible.");
     const requestId = crypto.randomUUID();
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -300,19 +305,20 @@ class EventBusClient {
     const context = this.gameContext;
     if (!this.serverless || !this.keepAlive || !context) return;
     try {
-      const payload = await this.requestServerless(
-        context.spectator ? "game:spectate" : "game:resume",
-        { gameId: context.gameId, token: context.token },
-      );
+      const payload = await this.requestServerless(context.spectator ? "game:spectate" : "game:resume", {
+        gameId: context.gameId,
+        token: context.token,
+      });
       if (payload.revision > this.lastRevision) {
         const existing = readGameState(context.gameId);
         if (existing && existing.activePlayer !== payload.state?.activePlayer) {
           const active = payload.state?.players?.[payload.state.activePlayer];
-          if (active) this.notifyPlayer({
-            gameId: context.gameId,
-            playerId: active.id,
-            message: `À toi de jouer, ${active.name}.`,
-          });
+          if (active)
+            this.notifyPlayer({
+              gameId: context.gameId,
+              playerId: active.id,
+              message: `À toi de jouer, ${active.name}.`,
+            });
         }
         this.lastRevision = payload.revision;
         this.acceptState({ gameId: context.gameId, revision: payload.revision, state: payload.state });
@@ -366,7 +372,8 @@ class EventBusClient {
     if (pending) {
       clearTimeout(pending.timer);
       this.pending.delete(message.requestId);
-      if (message.type === "error") pending.reject(new Error(payload.message || "Cette opération n'a pas abouti."));
+      if (message.type === "error")
+        pending.reject(new Error(payload.message || "Cette opération n'a pas abouti."));
       else pending.resolve(payload);
     }
     this.dispatch(message.type, payload);
@@ -389,8 +396,12 @@ class EventBusClient {
     clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 4500);
     const session = this.gameContext && getMultiplayerSession(this.gameContext.gameId);
-    if (document.hidden && session?.playerId === notification.playerId && "Notification" in window &&
-        Notification.permission === "granted") {
+    if (
+      document.hidden &&
+      session?.playerId === notification.playerId &&
+      "Notification" in window &&
+      Notification.permission === "granted"
+    ) {
       new Notification("CITADELLE · À toi de jouer", { body: notification.message });
     }
   }
@@ -419,17 +430,25 @@ class EventBusClient {
     const spectator = isSpectatorGame(gameId);
     const session = spectator ? null : getMultiplayerSession(gameId);
     if (!spectator && !session?.token && !this.serverless) {
-      this.dispatch("connection-error", { message: "La reprise de cette partie nécessite son jeton de session." });
+      this.dispatch("connection-error", {
+        message: "La reprise de cette partie nécessite son jeton de session.",
+      });
       return null;
     }
-    this.gameContext = { gameId, token: session?.token || null, playerId: session?.playerId || null, spectator };
+    this.gameContext = {
+      gameId,
+      token: session?.token || null,
+      playerId: session?.playerId || null,
+      spectator,
+    };
     this.stateHandler = onState;
     document.body.dataset.spectator = String(spectator);
     await this.connect();
     const type = spectator ? "game:spectate" : "game:resume";
-    const response = await this.request(type, spectator
-      ? { gameId, code: getSpectatorCode(gameId) }
-      : { gameId, token: session?.token });
+    const response = await this.request(
+      type,
+      spectator ? { gameId, code: getSpectatorCode(gameId) } : { gameId, token: session?.token }
+    );
     this.lastRevision = response.revision || 0;
     this.seenChatIds = new Set((response.chat || response.room?.chat || []).map((item) => item.id));
     if (this.serverless) {
@@ -456,10 +475,14 @@ class EventBusClient {
     const context = this.gameContext;
     if (!context || this.socket?.readyState !== WebSocket.OPEN) return;
     const type = context.spectator ? "game:spectate" : "game:resume";
-    this.socket.send(JSON.stringify({
-      type,
-      payload: context.spectator ? { gameId: context.gameId } : { gameId: context.gameId, token: context.token },
-    }));
+    this.socket.send(
+      JSON.stringify({
+        type,
+        payload: context.spectator
+          ? { gameId: context.gameId }
+          : { gameId: context.gameId, token: context.token },
+      })
+    );
   }
 
   publishGameState(game) {
@@ -474,8 +497,14 @@ class EventBusClient {
   }
 
   flushState() {
-    if (!this.queuedState || this.updateInFlight || !this.gameContext ||
-        this.gameContext.spectator || (!this.serverless && this.socket?.readyState !== WebSocket.OPEN)) return;
+    if (
+      !this.queuedState ||
+      this.updateInFlight ||
+      !this.gameContext ||
+      this.gameContext.spectator ||
+      (!this.serverless && this.socket?.readyState !== WebSocket.OPEN)
+    )
+      return;
     const state = this.queuedState;
     this.queuedState = null;
     this.updateInFlight = true;
@@ -483,19 +512,22 @@ class EventBusClient {
       gameId: state.gameId,
       baseRevision: Number.isSafeInteger(state.syncRevision) ? state.syncRevision : 0,
       state,
-    }).then((result) => {
-      if (result.state) {
-        this.acceptState(result);
-        this.dispatch("state-conflict", result);
-      } else {
-        this.acceptRevision(result);
-      }
-    }).catch((error) => {
-      this.dispatch("connection-error", { message: error.message });
-    }).finally(() => {
-      this.updateInFlight = false;
-      if (this.queuedState) this.flushState();
-    });
+    })
+      .then((result) => {
+        if (result.state) {
+          this.acceptState(result);
+          this.dispatch("state-conflict", result);
+        } else {
+          this.acceptRevision(result);
+        }
+      })
+      .catch((error) => {
+        this.dispatch("connection-error", { message: error.message });
+      })
+      .finally(() => {
+        this.updateInFlight = false;
+        if (this.queuedState) this.flushState();
+      });
   }
 
   stop() {

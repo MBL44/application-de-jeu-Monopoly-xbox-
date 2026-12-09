@@ -1,16 +1,19 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ee">
-    <meta name="description" content="Réglez les achats de propriété de votre partie CITADELLE avec des fonds fictifs.">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ee" />
+    <meta
+      name="description"
+      content="Réglez les achats de propriété de votre partie CITADELLE avec des fonds fictifs."
+    />
     <title>CITADELLE Pay</title>
-    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
-    <link rel="manifest" href="../../manifest.webmanifest">
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../shared/standalone.css">
+    <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="../../manifest.webmanifest" />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../shared/standalone.css" />
     <script type="module" src="app.js"></script>
     <script src="../shared/gamepad.js"></script>
     <script src="../shared/register-sw.js"></script>
@@ -18,61 +21,116 @@
   <body>
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">CITADELLE <span>PAY</span></span></a>
+        <a class="brand" href="../../index.html"
+          ><span class="brand-mark" aria-hidden="true">C</span
+          ><span class="brand-name">CITADELLE <span>PAY</span></span></a
+        >
         <nav class="app-nav" aria-label="Applications">
-          <a href="../../index.html#hub">Hub</a><a href="../banque/index.html">Banque</a><a href="../voyages/index.html">Voyages</a><a href="../declaration/index.html">Déclaration</a>
+          <a href="../../index.html#hub">Hub</a><a href="../banque/index.html">Banque</a
+          ><a href="../voyages/index.html">Voyages</a><a href="../declaration/index.html">Déclaration</a>
         </nav>
         <div class="demo-pill"><span class="status-dot" aria-hidden="true"></span> Démonstration</div>
       </header>
       <main class="standalone-content">
-        <section class="standalone-heading"><div><p class="eyebrow">ACHATS DE LA PARTIE</p><h1>CITADELLE <span>Pay.</span></h1><p>Réglez les propriétés du plateau avec le solde fictif de votre partie.</p></div><span class="module-stamp">CITADELLE · PAY</span></section>
-        <div class="demo-banner standalone-banner"><span class="banner-icon" aria-hidden="true">i</span><span><strong>100 % JEU, 0 % ARGENT RÉEL.</strong> Aucun numéro de carte, CVC ou renseignement bancaire n'est demandé ni enregistré.</span></div>
+        <section class="standalone-heading">
+          <div>
+            <p class="eyebrow">ACHATS DE LA PARTIE</p>
+            <h1>CITADELLE <span>Pay.</span></h1>
+            <p>Réglez les propriétés du plateau avec le solde fictif de votre partie.</p>
+          </div>
+          <span class="module-stamp">CITADELLE · PAY</span>
+        </section>
+        <div class="demo-banner standalone-banner">
+          <span class="banner-icon" aria-hidden="true">i</span
+          ><span
+            ><strong>100 % JEU, 0 % ARGENT RÉEL.</strong> Aucun numéro de carte, CVC ou renseignement bancaire
+            n'est demandé ni enregistré.</span
+          >
+        </div>
         <section id="no-game" class="panel standalone-panel pay-empty-state" hidden>
-          <p class="eyebrow">AUCUNE PARTIE ACTIVE</p><h2>Commencez par créer une partie</h2>
-          <p class="game-subtitle">Les paiements utilisent les comptes fictifs partagés avec les autres applications.</p>
-          <a class="primary-button" href="../banque/index.html">Ouvrir CITADELLE Banque <span aria-hidden="true">→</span></a>
+          <p class="eyebrow">AUCUNE PARTIE ACTIVE</p>
+          <h2>Commencez par créer une partie</h2>
+          <p class="game-subtitle">
+            Les paiements utilisent les comptes fictifs partagés avec les autres applications.
+          </p>
+          <a class="primary-button" href="../banque/index.html"
+            >Ouvrir CITADELLE Banque <span aria-hidden="true">→</span></a
+          >
         </section>
         <div id="payment-screen" hidden>
           <section class="panel standalone-panel pay-player-bar">
-            <label class="account-player-field" for="payer">Compte joueur<select id="payer" aria-label="Joueur qui règle l'achat"></select></label>
+            <label class="account-player-field" for="payer"
+              >Compte joueur<select id="payer" aria-label="Joueur qui règle l'achat"></select
+            ></label>
             <span class="count-badge">Paiement local · Sans carte réelle</span>
           </section>
           <div class="standalone-grid pay-layout">
             <section class="panel standalone-panel pay-form-panel">
-              <p class="eyebrow">PAIEMENT CONTEXTUEL</p><h2 id="payment-heading">Choisir une propriété</h2>
+              <p class="eyebrow">PAIEMENT CONTEXTUEL</p>
+              <h2 id="payment-heading">Choisir une propriété</h2>
               <form id="payment-form" class="standalone-form pay-form">
-                <label class="field-label" for="property">Propriété disponible</label><select id="property" required></select>
+                <label class="field-label" for="property">Propriété disponible</label
+                ><select id="property" required></select>
                 <label class="field-label" for="payment-mode">Mode de paiement</label>
-                <select id="payment-mode" required><option value="full">Comptant</option><option value="installments">Paiement échelonné</option></select>
+                <select id="payment-mode" required>
+                  <option value="full">Comptant</option>
+                  <option value="installments">Paiement échelonné</option>
+                </select>
                 <div id="installment-count-field" hidden>
                   <label class="field-label" for="installment-count">Nombre d'échéances</label>
-                  <select id="installment-count"><option value="2">2 échéances</option><option value="3" selected>3 échéances</option><option value="4">4 échéances</option></select>
+                  <select id="installment-count">
+                    <option value="2">2 échéances</option>
+                    <option value="3" selected>3 échéances</option>
+                    <option value="4">4 échéances</option>
+                  </select>
                 </div>
                 <dl class="pay-summary">
-                  <div><dt>Prix du titre</dt><dd id="total-price">0 M</dd></div>
-                  <div><dt>Déjà réglé</dt><dd id="amount-paid">0 M</dd></div>
-                  <div><dt>Solde restant</dt><dd id="amount-remaining">0 M</dd></div>
-                  <div class="pay-due"><dt>À régler maintenant</dt><dd id="amount-due">0 M</dd></div>
+                  <div>
+                    <dt>Prix du titre</dt>
+                    <dd id="total-price">0 M</dd>
+                  </div>
+                  <div>
+                    <dt>Déjà réglé</dt>
+                    <dd id="amount-paid">0 M</dd>
+                  </div>
+                  <div>
+                    <dt>Solde restant</dt>
+                    <dd id="amount-remaining">0 M</dd>
+                  </div>
+                  <div class="pay-due">
+                    <dt>À régler maintenant</dt>
+                    <dd id="amount-due">0 M</dd>
+                  </div>
                 </dl>
-                <button id="confirm-payment" class="primary-button" type="submit">Confirmer le paiement fictif <span aria-hidden="true">→</span></button>
-                <p id="payment-note" class="form-help">La propriété vous sera attribuée après le règlement complet du prix.</p>
+                <button id="confirm-payment" class="primary-button" type="submit">
+                  Confirmer le paiement fictif <span aria-hidden="true">→</span>
+                </button>
+                <p id="payment-note" class="form-help">
+                  La propriété vous sera attribuée après le règlement complet du prix.
+                </p>
               </form>
             </section>
             <aside class="panel pay-receipt">
-              <p class="eyebrow">ESPACE DE DÉMONSTRATION</p><div class="receipt-mark" aria-hidden="true">M</div>
-              <h2>Simple.<br><span>Fictif. Sécurisé.</span></h2>
-              <p>La confirmation débite le compte de jeu et met à jour immédiatement la partie partagée. Les échéanciers en cours réservent leur propriété au joueur concerné.</p>
+              <p class="eyebrow">ESPACE DE DÉMONSTRATION</p>
+              <div class="receipt-mark" aria-hidden="true">M</div>
+              <h2>Simple.<br /><span>Fictif. Sécurisé.</span></h2>
+              <p>
+                La confirmation débite le compte de jeu et met à jour immédiatement la partie partagée. Les
+                échéanciers en cours réservent leur propriété au joueur concerné.
+              </p>
               <div class="receipt-stamp">AUCUNE DONNÉE BANCAIRE</div>
             </aside>
           </div>
           <div class="standalone-grid pay-history-layout">
             <section class="panel standalone-panel">
-              <p class="eyebrow">ACHATS EN COURS</p><h2>Mes échéanciers</h2>
+              <p class="eyebrow">ACHATS EN COURS</p>
+              <h2>Mes échéanciers</h2>
               <ol id="installment-list" class="standalone-list"></ol>
               <p id="empty-installments" class="standalone-empty">Aucun paiement échelonné en cours.</p>
             </section>
             <section class="panel standalone-panel">
-              <p class="eyebrow">REÇUS DE LA PARTIE</p><h2>Derniers paiements</h2>
+              <p class="eyebrow">REÇUS DE LA PARTIE</p>
+              <h2>Derniers paiements</h2>
               <ol id="payment-history" class="standalone-list"></ol>
               <p id="empty-payments" class="standalone-empty">Les paiements confirmés apparaîtront ici.</p>
             </section>
@@ -80,7 +138,9 @@
         </div>
         <p id="message" class="standalone-message" role="status" aria-live="polite"></p>
       </main>
-      <footer class="footer"><span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Pay · Paiements de jeu fictifs</span></footer>
+      <footer class="footer">
+        <span>100 % JEU · 0 % ARGENT RÉEL</span><span>CITADELLE Pay · Paiements de jeu fictifs</span>
+      </footer>
     </div>
   </body>
 </html>
