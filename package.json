@@ -4,6 +4,8 @@
   "private": true,
   "description": "Prototype local des applications CITADELLE.",
   "scripts": {
+    "lint": "eslint .",
+    "test": "node --test test/*.test.js",
     "dev": "next dev",
     "build": "node scripts/prepare-netlify-apps.js && next build",
     "start:next": "next start",
@@ -23,5 +25,10 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.29"
   }
 }
