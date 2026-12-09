@@ -14,7 +14,10 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: "window.CITADELLE_API_MODE = 'polling';" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script src="/apps/shared/register-sw.js" defer />
+      </body>
     </html>
   );
 }

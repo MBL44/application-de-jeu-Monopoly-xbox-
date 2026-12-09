@@ -35,7 +35,7 @@ Le site Parties est un client statique qui relaie ses requêtes `/api/*` vers le
 
 ## Préparation PWA (installation et Store)
 
-Le dépôt est prêt pour une installation en application : un manifeste `manifest.webmanifest` (icônes dans `assets/icons/`, raccourcis vers les cinq applications) est servi avec le Hub et chaque application autonome. Dans Edge ou Chrome, le Hub peut être installé comme application autonome, y compris dans le navigateur Edge d'une console Xbox. Ce manifeste sert aussi de base à un futur packaging Microsoft Store (PWA/Xbox) ; l'ajout d'une service worker de mode hors ligne reste à prévoir.
+Le dépôt est prêt pour une installation en application : un manifeste `manifest.webmanifest` (icônes dans `assets/icons/`, raccourcis vers les cinq applications) est servi avec le Hub et chaque application autonome, et un service worker `sw.js` met en cache la coquille pour le mode hors ligne. Le support manette (`apps/shared/gamepad.js`) permet de naviguer au stick ou à la croix, valider avec A et revenir avec B, y compris dans le navigateur Edge d'une console Xbox. Ce socle sert de base à un futur packaging Microsoft Store (PWA/Xbox) ; voir `docs/packaging-store.md` pour les étapes.
 
 ## Architecture multi-instances
 

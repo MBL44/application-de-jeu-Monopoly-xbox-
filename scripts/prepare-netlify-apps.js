@@ -50,6 +50,10 @@ function main() {
     path.join(repositoryRoot, "manifest.webmanifest"),
     path.join(publicDirectory, "manifest.webmanifest"),
   );
+  fs.copyFileSync(
+    path.join(repositoryRoot, "sw.js"),
+    path.join(publicDirectory, "sw.js"),
+  );
   copyDirectory(
     path.join(repositoryRoot, "assets"),
     path.join(publicDirectory, "assets"),
