@@ -626,10 +626,34 @@ class MultiplayerServer {
     )
       return false;
     try {
-      return Buffer.byteLength(JSON.stringify(state)) <= MAX_STATE_BYTES;
+      return (
+        this.historyMatchesBalances(room, state) &&
+        Buffer.byteLength(JSON.stringify(state)) <= MAX_STATE_BYTES
+      );
     } catch {
       return false;
     }
+  }
+
+  historyMatchesBalances(room, state) {
+    const startingBalance = room.settings?.startingBalance;
+    if (!Number.isSafeInteger(startingBalance)) return false;
+    const deltas = new Map(state.players.map((player) => [player.id, 0]));
+    for (const entry of state.history) {
+      if (!entry || typeof entry !== "object" || !Number.isSafeInteger(entry.amount) || entry.amount < 0) {
+        return false;
+      }
+      if (entry.changes === undefined || entry.changes === null) continue;
+      if (typeof entry.changes !== "object" || Array.isArray(entry.changes)) return false;
+      for (const [playerId, delta] of Object.entries(entry.changes)) {
+        if (!deltas.has(playerId) || !Number.isSafeInteger(delta)) return false;
+        deltas.set(playerId, deltas.get(playerId) + delta);
+      }
+    }
+    return state.players.every((player) => {
+      if (player.isAbandoned) return player.balance === 0;
+      return player.balance === startingBalance + deltas.get(player.id);
+    });
   }
 
   sendChat(socket, payload, requestId) {
